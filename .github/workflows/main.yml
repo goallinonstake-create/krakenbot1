@@ -1,0 +1,38 @@
+name: kraken-scan
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch: {}
+
+concurrency:
+  group: kraken-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore alert history
+        uses: actions/cache/restore@v4
+        with:
+          path: state.json
+          key: scan-state-${{ github.run_id }}
+          restore-keys: scan-state-
+      - name: Scan once
+        env:
+          RUN_ONCE: "1"
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          PAIRS: ${{ vars.PAIRS }}
+        run: python scanner.py
+      - name: Save alert history
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: state.json
+          key: scan-state-${{ github.run_id }}
