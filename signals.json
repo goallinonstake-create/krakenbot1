@@ -437,5 +437,20 @@
   "risk_pct": 1.14,
   "status": "open",
   "rules": 2
+ },
+ {
+  "id": "MON/USD-15m-LONG-1797366600",
+  "pair": "MON/USD",
+  "key": "MONUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797366600,
+  "entry": 0.00746,
+  "stop": 0.00735,
+  "tp1": 0.007625,
+  "tp2": 0.007679999999999999,
+  "risk_pct": 1.47,
+  "status": "open",
+  "rules": 2
  }
 ]
