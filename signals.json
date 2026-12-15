@@ -455,5 +455,22 @@
   "r": -1.0,
   "closed": 1797370500,
   "net_r": -1.05
+ },
+ {
+  "id": "TRUMP/USD-15m-LONG-1797377400",
+  "pair": "TRUMP/USD",
+  "key": "TRUMPUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797377400,
+  "entry": 0.7601,
+  "stop": 0.757,
+  "tp1": 0.76475,
+  "tp2": 0.7663,
+  "risk_pct": 0.41,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
