@@ -70,6 +70,13 @@ FOCUS_PAIRS = [p.strip().upper() for p in CFG.get("FOCUS_PAIRS", "BTC").split(",
 FOCUS_PULLBACK_PCT = float(CFG.get("FOCUS_PULLBACK_PCT", "0.4")) / 100.0
 FOCUS_VOLUME_MULT = float(CFG.get("FOCUS_VOLUME_MULT", "1.2"))
 FOCUS_COOLDOWN_HOURS = float(CFG.get("FOCUS_COOLDOWN_HOURS", "2"))
+# Rules v2 (Dec 15): the v1 rules lost 121R in a 5.4-day backtest, mostly from
+# many coins firing the same side at once. v2 caps open paper trades per side and
+# skips signals that chase a big BTC move. Trades are tagged with "rules" so the
+# v1 and v2 records stay separate.
+RULES_VERSION = 2
+MAX_OPEN_PER_SIDE = int(CFG.get("MAX_OPEN_PER_SIDE", "2"))
+BTC_MOVE_LIMIT = float(CFG.get("BTC_MOVE_LIMIT_PCT", "4")) / 100.0
 RISK_USD = float(CFG.get("RISK_USD", "30"))          # dollars you lose if the stop hits
 ACCOUNT_USD = float(CFG.get("ACCOUNT_USD", "5000"))  # account size, for the leverage line
 # RUN_MINUTES=N keeps scanning right after each 15m candle closes for N minutes, then exits.
@@ -311,7 +318,7 @@ def log_signal(s, key, candle_time):
         "pair": s["pair"], "key": key, "tf": s.get("tf", "15m"), "side": s["side"],
         "time": int(candle_time), "entry": s["entry"], "stop": s["invalid"],
         "tp1": s["tp1"], "tp2": s["tp2"], "risk_pct": s["risk_pct"],
-        "status": "open",
+        "status": "open", "rules": RULES_VERSION,
     })
     save_log(log)
 
@@ -365,7 +372,9 @@ def check_outcomes():
     return len(changed)
 
 
-def tally(log):
+def tally(log, rules=None):
+    if rules is not None:
+        log = [t for t in log if t.get("rules", 1) == rules]
     done = [t for t in log if t.get("status") in ("win", "loss", "expired")]
     wins = sum(1 for t in done if t["status"] == "win")
     losses = sum(1 for t in done if t["status"] == "loss")
@@ -378,13 +387,14 @@ def post_result(t, log):
     icon = {"win": "\u2705 WIN", "loss": "\u274C LOSS", "expired": "\u23F3 EXPIRED"}[t["status"]]
     pair = t["pair"].replace("XBT/", "BTC/").replace("XDG/", "DOGE/")
     mins = (t["closed"] - t["time"]) // 60
-    w, l, n, net_r, open_n = tally(log)
+    v = t.get("rules", 1)
+    w, l, n, net_r, open_n = tally(log, v)
     rate = (100.0 * w / (w + l)) if (w + l) else 0
     post_text(
         "%s  %s %s (%s)  %+.2fR after fees = %+.0f USD  ·  took %dh%02dm\n"
-        "Paper record: %d trades, %dW %dL (%.0f%% wins), net %+.2fR = %+.0f USD at $%.0f risk  ·  %d open"
+        "Rules v%d paper record: %d trades, %dW %dL (%.0f%% wins), net %+.2fR = %+.0f USD at $%.0f risk  ·  %d open"
         % (icon, pair, t["side"].lower(), t["tf"], t["net_r"], t["net_r"] * RISK_USD,
-           mins // 60, mins % 60, n, w, l, rate, net_r, net_r * RISK_USD, RISK_USD, open_n))
+           mins // 60, mins % 60, v, n, w, l, rate, net_r, net_r * RISK_USD, RISK_USD, open_n))
 
 
 def send_discord(s):
@@ -402,7 +412,7 @@ def send_discord(s):
         "Stop loss `%s`  (%.2f%% away)\n"
         "Take profit `%s` (+$%.0f)  or  `%s` (+$%.0f)\n"
         "Size for $%.0f risk: **$%s** of %s, about %s coins, %dx leverage\n"
-        "RSI %.1f  ·  %s  ·  sent %s UTC"
+        "RSI %.1f  ·  %s  ·  rules v2 paper test, no proven edge yet  ·  sent %s UTC"
     ) % (arrow, s["pair"], fmt(s["entry"]), fmt(s["skip_past"]),
          fmt(s["invalid"]), s["risk_pct"],
          fmt(s["tp1"]), win1, fmt(s["tp2"]), win2,
@@ -442,6 +452,39 @@ def is_focus(ws):
     return base in FOCUS_PAIRS or (base == "XBT" and "BTC" in FOCUS_PAIRS)
 
 
+_BTC = {"t": 0, "change": 0.0}
+
+
+def btc_change_24h(pairs):
+    """BTC's move over the last 24h of closed 15m candles, refreshed every 5 min."""
+    if time.time() - _BTC["t"] < 300:
+        return _BTC["change"]
+    key = next((k for ws, k in pairs if ws.split("/")[0].upper() in ("XBT", "BTC")), "XXBTZUSD")
+    try:
+        c = ohlc(key, 15)[:-1]
+        time.sleep(1.1)
+        if len(c) > 97:
+            _BTC["change"] = (c[-1][4] - c[-97][4]) / c[-97][4]
+        _BTC["t"] = time.time()
+    except Exception as e:
+        print("[warn] BTC 24h check failed: %s" % e)
+    return _BTC["change"]
+
+
+def blocked(s, pairs):
+    """v2 gates. Returns a reason string, or None if the signal may go out."""
+    ch = btc_change_24h(pairs)
+    if s["side"] == "SHORT" and ch <= -BTC_MOVE_LIMIT:
+        return "BTC already down %.1f%% in 24h" % (-100 * ch)
+    if s["side"] == "LONG" and ch >= BTC_MOVE_LIMIT:
+        return "BTC already up %.1f%% in 24h" % (100 * ch)
+    open_same = sum(1 for t in load_log() if t.get("status") == "open"
+                    and t.get("rules", 1) == RULES_VERSION and t["side"] == s["side"])
+    if open_same >= MAX_OPEN_PER_SIDE:
+        return "already %d open %s trades" % (open_same, s["side"].lower())
+    return None
+
+
 def scan_focus(pairs, state):
     """Fast check for focus pairs (BTC by default): 5m candles, 1h trend, looser rules."""
     hits = 0
@@ -464,6 +507,10 @@ def scan_focus(pairs, state):
         s = evaluate(ws, c5, c1h, FOCUS_PULLBACK_PCT, FOCUS_VOLUME_MULT, tf="5m")
         if s and not recently_alerted(state, s["pair"] + ":5m", s["side"],
                                       FOCUS_COOLDOWN_HOURS):
+            why = blocked(s, pairs)
+            if why:
+                print("[skip] %s %s 5m: %s" % (ws, s["side"], why))
+                continue
             send_discord(s)
             log_signal(s, key, c5[-1][0] + 300)
             mark_alerted(state, s["pair"] + ":5m", s["side"])
@@ -492,6 +539,10 @@ def scan_once(pairs, state):
             continue
         s = evaluate(ws, c15, c4h)
         if s and not recently_alerted(state, s["pair"], s["side"]):
+            why = blocked(s, pairs)
+            if why:
+                print("[skip] %s %s: %s" % (ws, s["side"], why))
+                continue
             send_discord(s)
             log_signal(s, key, c15[-1][0] + 900)
             mark_alerted(state, s["pair"], s["side"])
