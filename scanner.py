@@ -45,7 +45,7 @@ def load_env():
     for k in list(cfg) + ["DISCORD_WEBHOOK", "PAIRS", "SCAN_INTERVAL_MIN",
                            "TOP_N", "PULLBACK_PCT", "VOLUME_MULT",
                            "RSI_LONG", "RSI_SHORT", "MIN_NOTIONAL_24H",
-                           "COOLDOWN_HOURS"]:
+                           "COOLDOWN_HOURS", "RISK_USD", "ACCOUNT_USD"]:
         if os.environ.get(k) is not None:
             cfg[k] = os.environ[k]
     return cfg
@@ -63,6 +63,10 @@ RSI_SHORT = float(CFG.get("RSI_SHORT", "55"))                  # cross down thro
 MIN_NOTIONAL_24H = float(CFG.get("MIN_NOTIONAL_24H", "1000000"))
 COOLDOWN_HOURS = float(CFG.get("COOLDOWN_HOURS", "6"))
 # Optional hard override of the pair list: comma-separated Kraken wsnames e.g. "BTC/USD,ETH/USD"
+RISK_USD = float(CFG.get("RISK_USD", "30"))          # dollars you lose if the stop hits
+ACCOUNT_USD = float(CFG.get("ACCOUNT_USD", "5000"))  # account size, for the leverage line
+# RUN_MINUTES=N keeps scanning right after each 15m candle closes for N minutes, then exits.
+RUN_MINUTES = float(os.environ.get("RUN_MINUTES", CFG.get("RUN_MINUTES", "0")) or 0)
 # RUN_ONCE=1 does one scan and exits (for GitHub Actions or any scheduler).
 RUN_ONCE = os.environ.get("RUN_ONCE", CFG.get("RUN_ONCE", "")).strip() in ("1", "true", "yes")
 PAIRS_OVERRIDE = [p.strip() for p in CFG.get("PAIRS", "").split(",") if p.strip()]
@@ -210,13 +214,22 @@ def evaluate(ws, c15, c4h):
 
 def sig(ws, side, entry, invalid, rsi_now):
     risk = abs(entry - invalid)
+    d = 1 if side == "LONG" else -1
+    risk_frac = risk / entry if entry else 0
+    notional = RISK_USD / risk_frac if risk_frac else 0
     return {
         "pair": ws,
         "side": side,
         "entry": entry,
         "invalid": invalid,
+        "tp1": entry + d * 1.5 * risk,
+        "tp2": entry + d * 2.0 * risk,
+        "skip_past": entry + d * 0.5 * risk,   # don't chase past this
+        "notional": notional,
+        "coins": notional / entry if entry else 0,
+        "lev": max(1, math.ceil(notional / ACCOUNT_USD)) if ACCOUNT_USD else 1,
         "rsi": round(rsi_now, 1),
-        "risk_pct": round(100.0 * risk / entry, 2),
+        "risk_pct": round(100.0 * risk_frac, 2),
     }
 
 
@@ -253,13 +266,21 @@ def send_discord(s):
         print("  ", s)
         return
     arrow = "\U0001F7E2 LONG" if s["side"] == "LONG" else "\U0001F534 SHORT"
+    win1 = RISK_USD * 1.5
+    win2 = RISK_USD * 2.0
     body = (
         "**%s  %s**\n"
-        "Entry ~ `%s`\n"
-        "Invalidate `%s`  (risk %.2f%%)\n"
-        "RSI %.1f  ·  15m pullback with 4h trend  ·  %s UTC"
-    ) % (arrow, s["pair"], fmt(s["entry"]), fmt(s["invalid"]), s["risk_pct"],
-         s["rsi"], datetime.now(timezone.utc).strftime("%H:%M"))
+        "Entry `%s` (limit order there; skip if price is already past `%s`)\n"
+        "Stop loss `%s`  (%.2f%% away)\n"
+        "Take profit `%s` (+$%.0f)  or  `%s` (+$%.0f)\n"
+        "Size for $%.0f risk: **$%s** of %s, about %s coins, %dx leverage\n"
+        "RSI %.1f  ·  15m pullback with 4h trend  ·  sent %s UTC"
+    ) % (arrow, s["pair"], fmt(s["entry"]), fmt(s["skip_past"]),
+         fmt(s["invalid"]), s["risk_pct"],
+         fmt(s["tp1"]), win1, fmt(s["tp2"]), win2,
+         RISK_USD, "{:,.0f}".format(s["notional"]), s["pair"].split("/")[0],
+         "{:,.0f}".format(s["coins"]) if s["coins"] >= 10 else "%.4f" % s["coins"],
+         s["lev"], s["rsi"], datetime.now(timezone.utc).strftime("%H:%M"))
     payload = json.dumps({"content": body}).encode("utf-8")
     req = urllib.request.Request(WEBHOOK, data=payload,
                                  headers={"Content-Type": "application/json",
@@ -280,14 +301,24 @@ def fmt(x):
 
 # ----------------------------- main loop -----------------------------
 
+_C4H = {}   # pair key -> (fetched_at, candles); the 4h trend only needs a refresh hourly
+
+
 def scan_once(pairs, state):
     hits = 0
     for ws, key in pairs:
         try:
-            c15 = ohlc(key, 15)
-            time.sleep(1.2)          # stay under Kraken's public rate limit
-            c4h = ohlc(key, 240)
-            time.sleep(1.2)
+            # Kraken's last OHLC row is the candle still forming. Drop it so a
+            # signal only fires on a closed 15m candle and can't repaint.
+            c15 = ohlc(key, 15)[:-1]
+            time.sleep(1.1)          # stay under Kraken's public rate limit
+            cached = _C4H.get(key)
+            if cached and time.time() - cached[0] < 3600:
+                c4h = cached[1]
+            else:
+                c4h = ohlc(key, 240)
+                _C4H[key] = (time.time(), c4h)
+                time.sleep(1.1)
         except Exception as e:
             print("[warn] %s fetch failed: %s" % (ws, e))
             time.sleep(2)
@@ -298,6 +329,9 @@ def scan_once(pairs, state):
             mark_alerted(state, s["pair"], s["side"])
             hits += 1
     return hits
+
+
+START = time.time()
 
 
 def main():
@@ -345,6 +379,15 @@ def main():
                   % (datetime.now(timezone.utc).strftime("%H:%M"), n))
         if RUN_ONCE:
             return
+        if RUN_MINUTES:
+            # Wait for the next 15m candle close (+20 s for Kraken to publish it).
+            now = time.time()
+            nxt = (int(now // 900) + 1) * 900 + 20
+            if nxt + 150 - START > RUN_MINUTES * 60:
+                print("[info] run window over, exiting")
+                return
+            time.sleep(max(0, nxt - now))
+            continue
         time.sleep(SCAN_INTERVAL_MIN * 60)
 
 
