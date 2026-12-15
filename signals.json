@@ -1,0 +1,72 @@
+[
+ {
+  "id": "ENA/USD-15m-LONG-1797317100",
+  "pair": "ENA/USD",
+  "key": "ENAUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797317100,
+  "entry": 0.0999,
+  "stop": 0.0992,
+  "tp1": 0.10095000000000001,
+  "tp2": 0.10130000000000002,
+  "risk_pct": 0.7,
+  "status": "open"
+ },
+ {
+  "id": "ETHFI/USD-15m-SHORT-1797317100",
+  "pair": "ETHFI/USD",
+  "key": "ETHFIUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797317100,
+  "entry": 0.3306,
+  "stop": 0.3352,
+  "tp1": 0.3237,
+  "tp2": 0.3214,
+  "risk_pct": 1.39,
+  "status": "open"
+ },
+ {
+  "id": "LTC/USD-15m-LONG-1797317100",
+  "pair": "LTC/USD",
+  "key": "XLTCZUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797317100,
+  "entry": 39.19,
+  "stop": 38.79,
+  "tp1": 39.78999999999999,
+  "tp2": 39.989999999999995,
+  "risk_pct": 1.02,
+  "status": "open"
+ },
+ {
+  "id": "NEAR/USD-15m-SHORT-1797317100",
+  "pair": "NEAR/USD",
+  "key": "NEARUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797317100,
+  "entry": 2.2847,
+  "stop": 2.3143,
+  "tp1": 2.2403000000000004,
+  "tp2": 2.2255000000000003,
+  "risk_pct": 1.3,
+  "status": "open"
+ },
+ {
+  "id": "ZRO/USD-15m-SHORT-1797318000",
+  "pair": "ZRO/USD",
+  "key": "ZROUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797318000,
+  "entry": 0.596,
+  "stop": 0.614,
+  "tp1": 0.569,
+  "tp2": 0.5599999999999999,
+  "risk_pct": 3.02,
+  "status": "open"
+ }
+]
