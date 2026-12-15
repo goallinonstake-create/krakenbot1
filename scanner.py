@@ -1,0 +1,356 @@
+#!/usr/bin/env python3
+"""
+Kraken Prop signal scanner (v1).
+
+Scans the top ~60 liquid USD pairs on Kraken, looks for 15m pullback setups in
+the direction of the 4h trend, and pings Discord when one lines up.
+
+- Read-only: uses Kraken's PUBLIC market data only. No API keys, no account access.
+- You place every long/short yourself on Kraken Pro. This only alerts.
+- Stdlib only. No pip installs. Run with: python3 scanner.py
+
+Config comes from a local .env file next to this script (see .env.example).
+Your Discord webhook stays in that file; this script never prints or logs it.
+"""
+
+import json
+import os
+import sys
+import time
+import math
+import urllib.request
+import urllib.error
+from datetime import datetime, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+STATE_FILE = os.path.join(HERE, "state.json")
+
+KRAKEN = "https://api.kraken.com/0/public"
+UA = "kraken-signal-scanner/1.0"
+
+
+# ----------------------------- config -----------------------------
+
+def load_env():
+    cfg = {}
+    path = os.path.join(HERE, ".env")
+    if os.path.exists(path):
+        for line in open(path, encoding="utf-8"):
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            cfg[k.strip()] = v.strip().strip('"').strip("'")
+    # environment overrides the file
+    for k in list(cfg) + ["DISCORD_WEBHOOK", "PAIRS", "SCAN_INTERVAL_MIN",
+                           "TOP_N", "PULLBACK_PCT", "VOLUME_MULT",
+                           "RSI_LONG", "RSI_SHORT", "MIN_NOTIONAL_24H",
+                           "COOLDOWN_HOURS"]:
+        if os.environ.get(k) is not None:
+            cfg[k] = os.environ[k]
+    return cfg
+
+
+CFG = load_env()
+
+WEBHOOK = CFG.get("DISCORD_WEBHOOK", "").strip()
+SCAN_INTERVAL_MIN = int(CFG.get("SCAN_INTERVAL_MIN", "15"))
+TOP_N = int(CFG.get("TOP_N", "60"))
+PULLBACK_PCT = float(CFG.get("PULLBACK_PCT", "0.6")) / 100.0   # closeness to EMA21
+VOLUME_MULT = float(CFG.get("VOLUME_MULT", "1.5"))             # last vol vs avg
+RSI_LONG = float(CFG.get("RSI_LONG", "45"))                    # cross up through this
+RSI_SHORT = float(CFG.get("RSI_SHORT", "55"))                  # cross down through this
+MIN_NOTIONAL_24H = float(CFG.get("MIN_NOTIONAL_24H", "1000000"))
+COOLDOWN_HOURS = float(CFG.get("COOLDOWN_HOURS", "6"))
+# Optional hard override of the pair list: comma-separated Kraken wsnames e.g. "BTC/USD,ETH/USD"
+# RUN_ONCE=1 does one scan and exits (for GitHub Actions or any scheduler).
+RUN_ONCE = os.environ.get("RUN_ONCE", CFG.get("RUN_ONCE", "")).strip() in ("1", "true", "yes")
+PAIRS_OVERRIDE = [p.strip() for p in CFG.get("PAIRS", "").split(",") if p.strip()]
+
+
+# ----------------------------- http -----------------------------
+
+def get(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        data = json.load(r)
+    if data.get("error"):
+        raise RuntimeError("Kraken error: %s" % data["error"])
+    return data["result"]
+
+
+# ----------------------------- indicators -----------------------------
+
+def ema(values, period):
+    if not values:
+        return []
+    k = 2.0 / (period + 1)
+    out = [values[0]]
+    for v in values[1:]:
+        out.append(v * k + out[-1] * (1 - k))
+    return out
+
+
+def rsi(closes, period=14):
+    if len(closes) < period + 1:
+        return [50.0] * len(closes)
+    gains, losses = [], []
+    for i in range(1, len(closes)):
+        d = closes[i] - closes[i - 1]
+        gains.append(max(d, 0.0))
+        losses.append(max(-d, 0.0))
+    avg_g = sum(gains[:period]) / period
+    avg_l = sum(losses[:period]) / period
+    out = [50.0] * (period + 1)
+    for i in range(period, len(gains)):
+        avg_g = (avg_g * (period - 1) + gains[i]) / period
+        avg_l = (avg_l * (period - 1) + losses[i]) / period
+        if avg_l < 1e-12:
+            rs = 999.0 if avg_g > 1e-12 else 1.0   # both flat -> neutral 50
+        else:
+            rs = avg_g / avg_l
+        out.append(100.0 - 100.0 / (1.0 + rs))
+    return out
+
+
+# ----------------------------- pair universe -----------------------------
+
+def top_usd_pairs(n):
+    """Top n online spot pairs quoted in USD, ranked by 24h notional volume.
+    Returns list of (wsname, kraken_pair_key)."""
+    assets = get(KRAKEN + "/AssetPairs")
+    ticker = get(KRAKEN + "/Ticker")
+    rows = []
+    for key, info in assets.items():
+        if info.get("status") != "online":
+            continue
+        if info.get("quote") not in ("ZUSD",):   # USD only
+            continue
+        ws = info.get("wsname") or info.get("altname") or key
+        t = ticker.get(key)
+        if not t:
+            continue
+        last = float(t["c"][0])
+        vol24 = float(t["v"][1])
+        notional = last * vol24
+        if notional < MIN_NOTIONAL_24H:
+            continue
+        rows.append((notional, ws, key))
+    rows.sort(reverse=True)
+    return [(ws, key) for _, ws, key in rows[:n]]
+
+
+def ohlc(pair_key, interval):
+    """Returns list of candles [time, open, high, low, close, vwap, volume]."""
+    res = get(KRAKEN + "/OHLC?pair=%s&interval=%d" % (pair_key, interval))
+    # result has the data under the pair key plus a 'last' field
+    for k, v in res.items():
+        if k == "last":
+            continue
+        return [[float(x) if i else int(x) for i, x in enumerate(row[:7])] for row in v]
+    return []
+
+
+# ----------------------------- signal logic -----------------------------
+
+def trend_4h(candles):
+    closes = [c[4] for c in candles]
+    if len(closes) < 55:
+        return 0
+    e = ema(closes, 50)
+    price = closes[-1]
+    rising = e[-1] > e[-5]
+    falling = e[-1] < e[-5]
+    if price > e[-1] and rising:
+        return 1      # up
+    if price < e[-1] and falling:
+        return -1     # down
+    return 0
+
+
+def evaluate(ws, c15, c4h):
+    """Return a signal dict or None."""
+    if len(c15) < 40 or len(c4h) < 55:
+        return None
+    direction = trend_4h(c4h)
+    if direction == 0:
+        return None
+
+    closes = [c[4] for c in c15]
+    highs = [c[2] for c in c15]
+    lows = [c[3] for c in c15]
+    vols = [c[6] for c in c15]
+
+    e21 = ema(closes, 21)
+    r = rsi(closes, 14)
+
+    price = closes[-1]
+    near_ema = abs(price - e21[-1]) / price <= PULLBACK_PCT * 2
+    vol_ok = vols[-1] >= VOLUME_MULT * (sum(vols[-21:-1]) / 20.0)
+    rsi_prev, rsi_now = r[-2], r[-1]
+
+    if direction == 1:
+        # trend up: price dipped into the EMA21 zone, RSI reset and is turning up,
+        # the turn candle is green, and volume confirms.
+        touched = min(lows[-5:]) <= max(e21[-5:]) * (1 + PULLBACK_PCT)
+        reset_turn = (RSI_LONG - 5) <= rsi_now <= 62 and rsi_now > rsi_prev
+        green = closes[-1] > closes[-2]
+        if touched and reset_turn and green and near_ema and vol_ok:
+            invalid = min(lows[-10:])
+            return sig(ws, "LONG", price, invalid, rsi_now)
+    else:
+        touched = max(highs[-5:]) >= min(e21[-5:]) * (1 - PULLBACK_PCT)
+        reset_turn = 38 <= rsi_now <= (RSI_SHORT + 5) and rsi_now < rsi_prev
+        red = closes[-1] < closes[-2]
+        if touched and reset_turn and red and near_ema and vol_ok:
+            invalid = max(highs[-10:])
+            return sig(ws, "SHORT", price, invalid, rsi_now)
+    return None
+
+
+def sig(ws, side, entry, invalid, rsi_now):
+    risk = abs(entry - invalid)
+    return {
+        "pair": ws,
+        "side": side,
+        "entry": entry,
+        "invalid": invalid,
+        "rsi": round(rsi_now, 1),
+        "risk_pct": round(100.0 * risk / entry, 2),
+    }
+
+
+# ----------------------------- alerts + state -----------------------------
+
+def load_state():
+    if os.path.exists(STATE_FILE):
+        try:
+            return json.load(open(STATE_FILE))
+        except Exception:
+            return {}
+    return {}
+
+
+def save_state(s):
+    json.dump(s, open(STATE_FILE, "w"))
+
+
+def recently_alerted(state, pair, side):
+    key = "%s:%s" % (pair, side)
+    ts = state.get(key)
+    if not ts:
+        return False
+    return (time.time() - ts) < COOLDOWN_HOURS * 3600
+
+
+def mark_alerted(state, pair, side):
+    state["%s:%s" % (pair, side)] = time.time()
+
+
+def send_discord(s):
+    if not WEBHOOK:
+        print("[warn] no DISCORD_WEBHOOK set; printing instead")
+        print("  ", s)
+        return
+    arrow = "\U0001F7E2 LONG" if s["side"] == "LONG" else "\U0001F534 SHORT"
+    body = (
+        "**%s  %s**\n"
+        "Entry ~ `%s`\n"
+        "Invalidate `%s`  (risk %.2f%%)\n"
+        "RSI %.1f  ·  15m pullback with 4h trend  ·  %s UTC"
+    ) % (arrow, s["pair"], fmt(s["entry"]), fmt(s["invalid"]), s["risk_pct"],
+         s["rsi"], datetime.now(timezone.utc).strftime("%H:%M"))
+    payload = json.dumps({"content": body}).encode("utf-8")
+    req = urllib.request.Request(WEBHOOK, data=payload,
+                                 headers={"Content-Type": "application/json",
+                                          "User-Agent": UA})
+    try:
+        urllib.request.urlopen(req, timeout=20)
+    except urllib.error.HTTPError as e:
+        print("[warn] discord post failed: %s" % e.code)
+
+
+def fmt(x):
+    if x >= 100:
+        return "%.2f" % x
+    if x >= 1:
+        return "%.4f" % x
+    return "%.6f" % x
+
+
+# ----------------------------- main loop -----------------------------
+
+def scan_once(pairs, state):
+    hits = 0
+    for ws, key in pairs:
+        try:
+            c15 = ohlc(key, 15)
+            time.sleep(1.2)          # stay under Kraken's public rate limit
+            c4h = ohlc(key, 240)
+            time.sleep(1.2)
+        except Exception as e:
+            print("[warn] %s fetch failed: %s" % (ws, e))
+            time.sleep(2)
+            continue
+        s = evaluate(ws, c15, c4h)
+        if s and not recently_alerted(state, s["pair"], s["side"]):
+            send_discord(s)
+            mark_alerted(state, s["pair"], s["side"])
+            hits += 1
+    return hits
+
+
+def main():
+    print("Kraken signal scanner starting. Interval %d min, top %d USD pairs."
+          % (SCAN_INTERVAL_MIN, TOP_N))
+    state = load_state()
+    pairs = []
+    last_universe = 0
+    while True:
+        try:
+            if PAIRS_OVERRIDE:
+                if not pairs:
+                    # resolve wsnames to kraken keys once
+                    assets = get(KRAKEN + "/AssetPairs")
+                    byws = {}
+                    for k, v in assets.items():
+                        if v.get("status", "online") == "online":
+                            byws[v.get("wsname", "")] = k
+                    alias = {"BTC/USD": "XBT/USD", "DOGE/USD": "XDG/USD"}
+                    pairs, skipped = [], []
+                    for w in PAIRS_OVERRIDE:
+                        w = w.upper()
+                        if "/" not in w:
+                            w += "/USD"
+                        w = alias.get(w, w)
+                        if w in byws:
+                            pairs.append((w, byws[w]))
+                        else:
+                            skipped.append(w)
+                    print("[info] watching %d pairs" % len(pairs))
+                    if skipped:
+                        print("[info] no Kraken spot USD pair, skipped: %s"
+                              % ", ".join(skipped))
+            elif time.time() - last_universe > 3600:   # refresh list hourly
+                pairs = top_usd_pairs(TOP_N)
+                last_universe = time.time()
+                print("[info] universe: %d pairs" % len(pairs))
+        except Exception as e:
+            print("[warn] universe refresh failed: %s" % e)
+
+        if pairs:
+            n = scan_once(pairs, state)
+            save_state(state)
+            print("[%s] scan done, %d new signal(s)"
+                  % (datetime.now(timezone.utc).strftime("%H:%M"), n))
+        if RUN_ONCE:
+            return
+        time.sleep(SCAN_INTERVAL_MIN * 60)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("\nstopped")
+        sys.exit(0)
