@@ -318,7 +318,8 @@ def log_signal(s, key, candle_time):
         "pair": s["pair"], "key": key, "tf": s.get("tf", "15m"), "side": s["side"],
         "time": int(candle_time), "entry": s["entry"], "stop": s["invalid"],
         "tp1": s["tp1"], "tp2": s["tp2"], "risk_pct": s["risk_pct"],
-        "status": "open", "rules": RULES_VERSION,
+        "status": "open", "rules": s.get("rules", RULES_VERSION),
+        "tp_r": s.get("tp_r", 1.5), "expire_h": s.get("expire_h", EXPIRE_HOURS),
     })
     save_log(log)
 
@@ -337,7 +338,9 @@ def check_outcomes():
         if t.get("status") != "open":
             continue
         try:
-            candles = ohlc(t["key"], 5, since=t["time"])
+            # 5m candles only reach back ~2.5 days, so slower trades use 15m (~7.5 days)
+            iv = 15 if t.get("tf") in ("1h", "4h") else 5
+            candles = ohlc(t["key"], iv, since=t["time"])
             time.sleep(1.1)
         except Exception as e:
             print("[warn] outcome check %s failed: %s" % (t["pair"], e))
@@ -354,9 +357,9 @@ def check_outcomes():
                 result = ("loss", -1.0, c[0])
                 break
             if hit_tp1:
-                result = ("win", 1.5, c[0])
+                result = ("win", t.get("tp_r", 1.5), c[0])
                 break
-        if not result and time.time() - t["time"] > EXPIRE_HOURS * 3600 and candles:
+        if not result and time.time() - t["time"] > t.get("expire_h", EXPIRE_HOURS) * 3600 and candles:
             last = candles[-1][4]
             risk = abs(t["entry"] - t["stop"])
             r = ((t["entry"] - last) if short else (last - t["entry"])) / risk if risk else 0
@@ -404,23 +407,24 @@ def send_discord(s):
         return
     arrow = "\U0001F7E2 LONG" if s["side"] == "LONG" else "\U0001F534 SHORT"
     s = dict(s, pair=s["pair"].replace("XBT/", "BTC/").replace("XDG/", "DOGE/"))
-    win1 = RISK_USD * 1.5
-    win2 = RISK_USD * 2.0
+    win1 = RISK_USD * s.get("tp_r", 1.5)
+    win2 = RISK_USD * (s.get("tp_r", 1.5) + 0.5)
     body = (
         "**%s  %s**\n"
         "Entry `%s` (limit order there; skip if price is already past `%s`)\n"
         "Stop loss `%s`  (%.2f%% away)\n"
         "Take profit `%s` (+$%.0f)  or  `%s` (+$%.0f)\n"
         "Size for $%.0f risk: **$%s** of %s, about %s coins, %dx leverage\n"
-        "RSI %.1f  ·  %s  ·  rules v2 paper test, no proven edge yet  ·  sent %s UTC"
+        "RSI %.1f  ·  %s  ·  rules v%d paper test, no proven edge yet  ·  sent %s UTC"
     ) % (arrow, s["pair"], fmt(s["entry"]), fmt(s["skip_past"]),
          fmt(s["invalid"]), s["risk_pct"],
          fmt(s["tp1"]), win1, fmt(s["tp2"]), win2,
          RISK_USD, "{:,.0f}".format(s["notional"]), s["pair"].split("/")[0],
          "{:,.0f}".format(s["coins"]) if s["coins"] >= 10 else "%.4f" % s["coins"],
          s["lev"], s["rsi"],
-         "5m pullback with 1h trend (fast BTC check)" if s.get("tf") == "5m"
-         else "15m pullback with 4h trend", datetime.now(timezone.utc).strftime("%H:%M"))
+         s.get("label") or ("5m pullback with 1h trend (fast BTC check)" if s.get("tf") == "5m"
+         else "15m pullback with 4h trend"), s.get("rules", RULES_VERSION),
+         datetime.now(timezone.utc).strftime("%H:%M"))
     payload = json.dumps({"content": body}).encode("utf-8")
     req = urllib.request.Request(WEBHOOK, data=payload,
                                  headers={"Content-Type": "application/json",
@@ -518,6 +522,96 @@ def scan_focus(pairs, state):
     return hits
 
 
+# ----------------------------- rules v3: mean reversion -----------------------------
+# Added Dec 15 beside v2 as a separate paper test. In the replay it was the only
+# setup that held up: 4h (85 days) 14 trades +12.7R, 1h (21 days) 19 trades +7.0R.
+# A coin closes stretched past 2.5 standard deviations from its 20-candle mean with
+# RSI below 30 (above 70), on the side of its 200 EMA: buy the dip in an uptrend,
+# short the spike in a downtrend. Stop 1.5 ATR, target 2R, max 2 open per side.
+MR_RULES = 3
+MR_MAX_OPEN_PER_SIDE = int(CFG.get("MR_MAX_OPEN_PER_SIDE", "2"))
+# (interval min, label, cooldown h, expire h, latest a candle close may be, in s)
+MR_TFS = ((60, "1h", 12, 96, 30 * 60), (240, "4h", 24, 168, 90 * 60))
+_MR_DONE = {}
+
+
+def atr(c, n=14):
+    trs = [max(c[i][2] - c[i][3], abs(c[i][2] - c[i - 1][4]), abs(c[i][3] - c[i - 1][4]))
+           for i in range(len(c) - n, len(c))]
+    return sum(trs) / n
+
+
+def mr_signal(c):
+    """c = closed candles. Returns (side, atr, rsi) or None."""
+    closes = [x[4] for x in c]
+    e200 = ema(closes, 200)[-1]
+    r = rsi(closes, 14)[-1]
+    w = closes[-20:]
+    m = sum(w) / 20.0
+    sd = (sum((x - m) ** 2 for x in w) / 20.0) ** 0.5
+    price = closes[-1]
+    if price > e200 and price < m - 2.5 * sd and r < 30:
+        return "LONG", atr(c), r
+    if price < e200 and price > m + 2.5 * sd and r > 70:
+        return "SHORT", atr(c), r
+    return None
+
+
+def scan_mr(pairs, state):
+    """Check each coin once per new 1h and 4h close. Entry is the live price when
+    the alert goes out, so the paper result is one you could actually take."""
+    hits = 0
+    now = time.time()
+    for iv, tf, cool, exp, max_age in MR_TFS:
+        step = iv * 60
+        last_close = int(now // step) * step
+        if _MR_DONE.get(tf, 0) >= last_close:
+            continue
+        _MR_DONE[tf] = last_close
+        if now - last_close > max_age:
+            continue          # that close is too old to act on in this run
+        open_n = {"LONG": 0, "SHORT": 0}
+        for t in load_log():
+            if t.get("status") == "open" and t.get("rules") == MR_RULES:
+                open_n[t["side"]] += 1
+        for ws, key in pairs:
+            try:
+                c = ohlc(key, iv)
+                time.sleep(1.1)
+            except Exception as e:
+                print("[warn] %s %s fetch failed: %s" % (ws, tf, e))
+                time.sleep(2)
+                continue
+            if len(c) < 261:
+                continue
+            forming, closed = c[-1], c[:-1]
+            if closed[-1][0] + step != last_close:
+                continue      # Kraken hasn't published this close yet
+            r = mr_signal(closed)
+            if not r:
+                continue
+            side, a, rv = r
+            if recently_alerted(state, ws + ":mr" + tf, side, cool):
+                continue
+            if open_n[side] >= MR_MAX_OPEN_PER_SIDE:
+                print("[skip] %s %s mean reversion %s: already %d open"
+                      % (ws, side, tf, open_n[side]))
+                continue
+            entry = forming[4]
+            d = 1 if side == "LONG" else -1
+            risk = 1.5 * a
+            s = sig(ws, side, entry, entry - d * risk, rv, tf)
+            s.update(tp1=entry + d * 2.0 * risk, tp2=entry + d * 2.5 * risk,
+                     tp_r=2.0, rules=MR_RULES, expire_h=exp,
+                     label="mean reversion on %s candles (stretched past 2.5 std dev)" % tf)
+            send_discord(s)
+            log_signal(s, key, int(time.time()))
+            mark_alerted(state, ws + ":mr" + tf, side)
+            open_n[side] += 1
+            hits += 1
+    return hits
+
+
 def scan_once(pairs, state):
     hits = 0
     for ws, key in pairs:
@@ -601,6 +695,10 @@ def main():
             else:
                 n = 0
             n += scan_focus(pairs, state)
+            try:
+                n += scan_mr(pairs, state)
+            except Exception as e:
+                print("[warn] mean reversion scan failed: %s" % e)
             save_state(state)
             try:
                 check_outcomes()
