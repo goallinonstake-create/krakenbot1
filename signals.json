@@ -335,5 +335,35 @@
   "r": -1.0,
   "closed": 1797337500,
   "net_r": -1.13
+ },
+ {
+  "id": "ATOM/USD-15m-SHORT-1797342300",
+  "pair": "ATOM/USD",
+  "key": "ATOMUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797342300,
+  "entry": 0.9302,
+  "stop": 0.948,
+  "tp1": 0.9035000000000002,
+  "tp2": 0.8946000000000002,
+  "risk_pct": 1.91,
+  "status": "open",
+  "rules": 2
+ },
+ {
+  "id": "AVAX/USD-15m-SHORT-1797342300",
+  "pair": "AVAX/USD",
+  "key": "AVAXUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797342300,
+  "entry": 5.566,
+  "stop": 5.614,
+  "tp1": 5.494,
+  "tp2": 5.47,
+  "risk_pct": 0.86,
+  "status": "open",
+  "rules": 2
  }
 ]
