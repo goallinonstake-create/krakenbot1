@@ -386,5 +386,20 @@
   "risk_pct": 0.5,
   "status": "open",
   "rules": 2
+ },
+ {
+  "id": "PENDLE/USD-15m-SHORT-1797354900",
+  "pair": "PENDLE/USD",
+  "key": "PENDLEUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797354900,
+  "entry": 0.859,
+  "stop": 0.865,
+  "tp1": 0.85,
+  "tp2": 0.847,
+  "risk_pct": 0.7,
+  "status": "open",
+  "rules": 2
  }
 ]
