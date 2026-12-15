@@ -609,6 +609,8 @@ def scan_mr(pairs, state):
             mark_alerted(state, ws + ":mr" + tf, side)
             open_n[side] += 1
             hits += 1
+        print("[info] mean reversion %s: checked %d coins at the %s UTC close"
+              % (tf, len(pairs), time.strftime("%H:%M", time.gmtime(last_close))))
     return hits
 
 
