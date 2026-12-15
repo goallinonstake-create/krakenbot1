@@ -104,11 +104,27 @@ def btc_change(data, t, hours=24):
     return (c[-1][4] - c[-1 - hours * 4][4]) / c[-1 - hours * 4][4]
 
 
-def outcome(data, tr):
+_BT = {}
+
+
+def btc_trend(data, t):
+    if t in _BT:
+        return _BT[t]
+    btc = data.get("XBT/USD")
+    v = 0
+    if btc:
+        c = [x for x in btc[0] if x[0] + BAR <= t]
+        if c:
+            v = S.trend_4h(four_h_at(btc[1], t, c[-1][4]))
+    _BT[t] = v
+    return v
+
+
+def outcome(data, tr, tp_r=1.5):
     c15 = data[tr["pair"]][0]
     short = tr["side"] == "SHORT"
     risk = abs(tr["entry"] - tr["stop"])
-    tp1 = tr["entry"] + (-1 if short else 1) * 1.5 * risk
+    tp1 = tr["entry"] + (-1 if short else 1) * tp_r * risk
     for c in c15[tr["i"] + 1:]:
         if c[0] - tr["t"] >= EXPIRE:
             break
@@ -116,7 +132,7 @@ def outcome(data, tr):
         if (hi >= tr["stop"]) if short else (lo <= tr["stop"]):
             return "loss", -1.0, c[0] + BAR
         if (lo <= tp1) if short else (hi >= tp1):
-            return "win", 1.5, c[0] + BAR
+            return "win", tp_r, c[0] + BAR
     last = c15[-1]
     if last[0] - tr["t"] >= EXPIRE - BAR:
         r = ((tr["entry"] - last[4]) if short else (last[4] - tr["entry"])) / risk
@@ -124,10 +140,15 @@ def outcome(data, tr):
     return "open", 0.0, None
 
 
-def run(data, cands, name, btc_limit=None, cap=None, atr_mult=None, max_ext=None):
+def run(data, cands, name, btc_limit=None, cap=None, atr_mult=None, max_ext=None,
+        btc_align=False, tp_r=1.5, t_from=None, t_to=None):
     last_alert = {}
     trades = []
     for c in cands:
+        if t_from is not None and c["t"] < t_from:
+            continue
+        if t_to is not None and c["t"] >= t_to:
+            continue
         key = (c["pair"], c["side"])
         if c["t"] - last_alert.get(key, -1e18) < COOLDOWN:
             continue
@@ -136,6 +157,10 @@ def run(data, cands, name, btc_limit=None, cap=None, atr_mult=None, max_ext=None
             if c["side"] == "SHORT" and ch <= -btc_limit:
                 continue
             if c["side"] == "LONG" and ch >= btc_limit:
+                continue
+        if btc_align and not c["pair"].startswith("XBT/"):
+            bt = btc_trend(data, c["t"])
+            if bt != (1 if c["side"] == "LONG" else -1):
                 continue
         if max_ext is not None and abs(c["ext"]) > max_ext:
             continue
@@ -149,7 +174,7 @@ def run(data, cands, name, btc_limit=None, cap=None, atr_mult=None, max_ext=None
             d = max(abs(c["entry"] - c["swing"]), atr_mult * c["atr"])
             stop = c["entry"] + d if c["side"] == "SHORT" else c["entry"] - d
         tr = dict(c, stop=stop)
-        res, r, closed = outcome(data, tr)
+        res, r, closed = outcome(data, tr, tp_r)
         risk_pct = abs(tr["entry"] - stop) / tr["entry"]
         fee_r = 2 * S.FEE_RATE / risk_pct if risk_pct else 0
         tr.update(res=res, r=r, net=(r - fee_r) if res != "open" else 0.0, closed=closed)
@@ -194,16 +219,23 @@ def main():
     print("[info] %d raw signals before cooldown and filters" % len(cands))
     print("Breakeven win rate at 1.5R is 40%, a bit higher after fees.")
     run(data, cands, "A old rules")
-    run(data, cands, "B + skip vs BTC 24h move >4%", btc_limit=0.04)
-    run(data, cands, "C + max 2 open per side", cap=2)
-    run(data, cands, "D + stop at least 2x ATR", atr_mult=2.0)
-    run(data, cands, "E + skip if >4% from 4h EMA50", max_ext=0.04)
-    run(data, cands, "F = B + C", btc_limit=0.04, cap=2)
-    run(data, cands, "G = B + C + D", btc_limit=0.04, cap=2, atr_mult=2.0)
-    run(data, cands, "H = B + C + D + E", btc_limit=0.04, cap=2, atr_mult=2.0, max_ext=0.04)
-    run(data, cands, "I = C + D + E", cap=2, atr_mult=2.0, max_ext=0.04)
-    run(data, cands, "J = D + E", atr_mult=2.0, max_ext=0.04)
-
+    run(data, cands, "C max 2 open per side", cap=2)
+    run(data, cands, "F = BTC 4% filter + max 2", btc_limit=0.04, cap=2)
+    run(data, cands, "K max 1 open per side", cap=1)
+    run(data, cands, "L BTC 4h trend agrees", btc_align=True)
+    run(data, cands, "M = L + max 2", btc_align=True, cap=2)
+    run(data, cands, "N = F + BTC trend agrees", btc_limit=0.04, cap=2, btc_align=True)
+    run(data, cands, "O = F with TP at 1R", btc_limit=0.04, cap=2, tp_r=1.0)
+    run(data, cands, "P = F with TP at 2R", btc_limit=0.04, cap=2, tp_r=2.0)
+    run(data, cands, "Q = N with stop >= 2x ATR", btc_limit=0.04, cap=2, btc_align=True, atr_mult=2.0)
+    if cands:
+        mid = (cands[0]["t"] + cands[-1]["t"]) / 2
+        print("Same rules, first half of the week vs second half:")
+        for nm, kw in (("A old", {}), ("F", dict(btc_limit=0.04, cap=2)),
+                       ("M", dict(btc_align=True, cap=2)),
+                       ("N", dict(btc_limit=0.04, cap=2, btc_align=True))):
+            run(data, cands, nm + " first half", t_to=mid, **kw)
+            run(data, cands, nm + " second half", t_from=mid, **kw)
 
 if __name__ == "__main__":
     main()
