@@ -45,7 +45,9 @@ def load_env():
     for k in list(cfg) + ["DISCORD_WEBHOOK", "PAIRS", "SCAN_INTERVAL_MIN",
                            "TOP_N", "PULLBACK_PCT", "VOLUME_MULT",
                            "RSI_LONG", "RSI_SHORT", "MIN_NOTIONAL_24H",
-                           "COOLDOWN_HOURS", "RISK_USD", "ACCOUNT_USD"]:
+                           "COOLDOWN_HOURS", "RISK_USD", "ACCOUNT_USD", "FOCUS_PAIRS",
+                           "FOCUS_PULLBACK_PCT", "FOCUS_VOLUME_MULT",
+                           "FOCUS_COOLDOWN_HOURS"]:
         if os.environ.get(k) is not None:
             cfg[k] = os.environ[k]
     return cfg
@@ -63,6 +65,11 @@ RSI_SHORT = float(CFG.get("RSI_SHORT", "55"))                  # cross down thro
 MIN_NOTIONAL_24H = float(CFG.get("MIN_NOTIONAL_24H", "1000000"))
 COOLDOWN_HOURS = float(CFG.get("COOLDOWN_HOURS", "6"))
 # Optional hard override of the pair list: comma-separated Kraken wsnames e.g. "BTC/USD,ETH/USD"
+# Focus pairs (default BTC) also get a faster, looser check: 5m candles with the 1h trend.
+FOCUS_PAIRS = [p.strip().upper() for p in CFG.get("FOCUS_PAIRS", "BTC").split(",") if p.strip()]
+FOCUS_PULLBACK_PCT = float(CFG.get("FOCUS_PULLBACK_PCT", "0.4")) / 100.0
+FOCUS_VOLUME_MULT = float(CFG.get("FOCUS_VOLUME_MULT", "1.2"))
+FOCUS_COOLDOWN_HOURS = float(CFG.get("FOCUS_COOLDOWN_HOURS", "2"))
 RISK_USD = float(CFG.get("RISK_USD", "30"))          # dollars you lose if the stop hits
 ACCOUNT_USD = float(CFG.get("ACCOUNT_USD", "5000"))  # account size, for the leverage line
 # RUN_MINUTES=N keeps scanning right after each 15m candle closes for N minutes, then exits.
@@ -172,7 +179,9 @@ def trend_4h(candles):
     return 0
 
 
-def evaluate(ws, c15, c4h):
+def evaluate(ws, c15, c4h, pullback=None, vol_mult=None, tf="15m"):
+    pullback = PULLBACK_PCT if pullback is None else pullback
+    vol_mult = VOLUME_MULT if vol_mult is None else vol_mult
     """Return a signal dict or None."""
     if len(c15) < 40 or len(c4h) < 55:
         return None
@@ -189,30 +198,30 @@ def evaluate(ws, c15, c4h):
     r = rsi(closes, 14)
 
     price = closes[-1]
-    near_ema = abs(price - e21[-1]) / price <= PULLBACK_PCT * 2
-    vol_ok = vols[-1] >= VOLUME_MULT * (sum(vols[-21:-1]) / 20.0)
+    near_ema = abs(price - e21[-1]) / price <= pullback * 2
+    vol_ok = vols[-1] >= vol_mult * (sum(vols[-21:-1]) / 20.0)
     rsi_prev, rsi_now = r[-2], r[-1]
 
     if direction == 1:
         # trend up: price dipped into the EMA21 zone, RSI reset and is turning up,
         # the turn candle is green, and volume confirms.
-        touched = min(lows[-5:]) <= max(e21[-5:]) * (1 + PULLBACK_PCT)
+        touched = min(lows[-5:]) <= max(e21[-5:]) * (1 + pullback)
         reset_turn = (RSI_LONG - 5) <= rsi_now <= 62 and rsi_now > rsi_prev
         green = closes[-1] > closes[-2]
         if touched and reset_turn and green and near_ema and vol_ok:
             invalid = min(lows[-10:])
-            return sig(ws, "LONG", price, invalid, rsi_now)
+            return sig(ws, "LONG", price, invalid, rsi_now, tf)
     else:
-        touched = max(highs[-5:]) >= min(e21[-5:]) * (1 - PULLBACK_PCT)
+        touched = max(highs[-5:]) >= min(e21[-5:]) * (1 - pullback)
         reset_turn = 38 <= rsi_now <= (RSI_SHORT + 5) and rsi_now < rsi_prev
         red = closes[-1] < closes[-2]
         if touched and reset_turn and red and near_ema and vol_ok:
             invalid = max(highs[-10:])
-            return sig(ws, "SHORT", price, invalid, rsi_now)
+            return sig(ws, "SHORT", price, invalid, rsi_now, tf)
     return None
 
 
-def sig(ws, side, entry, invalid, rsi_now):
+def sig(ws, side, entry, invalid, rsi_now, tf="15m"):
     risk = abs(entry - invalid)
     d = 1 if side == "LONG" else -1
     risk_frac = risk / entry if entry else 0
@@ -220,6 +229,7 @@ def sig(ws, side, entry, invalid, rsi_now):
     return {
         "pair": ws,
         "side": side,
+        "tf": tf,
         "entry": entry,
         "invalid": invalid,
         "tp1": entry + d * 1.5 * risk,
@@ -248,12 +258,12 @@ def save_state(s):
     json.dump(s, open(STATE_FILE, "w"))
 
 
-def recently_alerted(state, pair, side):
+def recently_alerted(state, pair, side, hours=None):
     key = "%s:%s" % (pair, side)
     ts = state.get(key)
     if not ts:
         return False
-    return (time.time() - ts) < COOLDOWN_HOURS * 3600
+    return (time.time() - ts) < (COOLDOWN_HOURS if hours is None else hours) * 3600
 
 
 def mark_alerted(state, pair, side):
@@ -266,6 +276,7 @@ def send_discord(s):
         print("  ", s)
         return
     arrow = "\U0001F7E2 LONG" if s["side"] == "LONG" else "\U0001F534 SHORT"
+    s = dict(s, pair=s["pair"].replace("XBT/", "BTC/").replace("XDG/", "DOGE/"))
     win1 = RISK_USD * 1.5
     win2 = RISK_USD * 2.0
     body = (
@@ -274,13 +285,15 @@ def send_discord(s):
         "Stop loss `%s`  (%.2f%% away)\n"
         "Take profit `%s` (+$%.0f)  or  `%s` (+$%.0f)\n"
         "Size for $%.0f risk: **$%s** of %s, about %s coins, %dx leverage\n"
-        "RSI %.1f  ·  15m pullback with 4h trend  ·  sent %s UTC"
+        "RSI %.1f  ·  %s  ·  sent %s UTC"
     ) % (arrow, s["pair"], fmt(s["entry"]), fmt(s["skip_past"]),
          fmt(s["invalid"]), s["risk_pct"],
          fmt(s["tp1"]), win1, fmt(s["tp2"]), win2,
          RISK_USD, "{:,.0f}".format(s["notional"]), s["pair"].split("/")[0],
          "{:,.0f}".format(s["coins"]) if s["coins"] >= 10 else "%.4f" % s["coins"],
-         s["lev"], s["rsi"], datetime.now(timezone.utc).strftime("%H:%M"))
+         s["lev"], s["rsi"],
+         "5m pullback with 1h trend (fast BTC check)" if s.get("tf") == "5m"
+         else "15m pullback with 4h trend", datetime.now(timezone.utc).strftime("%H:%M"))
     payload = json.dumps({"content": body}).encode("utf-8")
     req = urllib.request.Request(WEBHOOK, data=payload,
                                  headers={"Content-Type": "application/json",
@@ -302,6 +315,42 @@ def fmt(x):
 # ----------------------------- main loop -----------------------------
 
 _C4H = {}   # pair key -> (fetched_at, candles); the 4h trend only needs a refresh hourly
+
+
+_C1H = {}
+
+
+def is_focus(ws):
+    base = ws.split("/")[0].upper()
+    return base in FOCUS_PAIRS or (base == "XBT" and "BTC" in FOCUS_PAIRS)
+
+
+def scan_focus(pairs, state):
+    """Fast check for focus pairs (BTC by default): 5m candles, 1h trend, looser rules."""
+    hits = 0
+    for ws, key in pairs:
+        if not is_focus(ws):
+            continue
+        try:
+            c5 = ohlc(key, 5)[:-1]
+            time.sleep(1.1)
+            cached = _C1H.get(key)
+            if cached and time.time() - cached[0] < 900:
+                c1h = cached[1]
+            else:
+                c1h = ohlc(key, 60)
+                _C1H[key] = (time.time(), c1h)
+                time.sleep(1.1)
+        except Exception as e:
+            print("[warn] %s 5m fetch failed: %s" % (ws, e))
+            continue
+        s = evaluate(ws, c5, c1h, FOCUS_PULLBACK_PCT, FOCUS_VOLUME_MULT, tf="5m")
+        if s and not recently_alerted(state, s["pair"] + ":5m", s["side"],
+                                      FOCUS_COOLDOWN_HOURS):
+            send_discord(s)
+            mark_alerted(state, s["pair"] + ":5m", s["side"])
+            hits += 1
+    return hits
 
 
 def scan_once(pairs, state):
@@ -340,6 +389,7 @@ def main():
     state = load_state()
     pairs = []
     last_universe = 0
+    ran_full = False
     while True:
         try:
             if PAIRS_OVERRIDE:
@@ -373,17 +423,24 @@ def main():
             print("[warn] universe refresh failed: %s" % e)
 
         if pairs:
-            n = scan_once(pairs, state)
+            # Full 15m scan on the first pass and on every 15m close; the fast
+            # focus (BTC) check runs on every 5m close.
+            if not ran_full or int(time.time() // 300) % 3 == 0:
+                n = scan_once(pairs, state)
+                ran_full = True
+            else:
+                n = 0
+            n += scan_focus(pairs, state)
             save_state(state)
             print("[%s] scan done, %d new signal(s)"
                   % (datetime.now(timezone.utc).strftime("%H:%M"), n))
         if RUN_ONCE:
             return
         if RUN_MINUTES:
-            # Wait for the next 15m candle close (+20 s for Kraken to publish it).
+            # Wait for the next 5m candle close (+20 s for Kraken to publish it).
             now = time.time()
-            nxt = (int(now // 900) + 1) * 900 + 20
-            if nxt + 150 - START > RUN_MINUTES * 60:
+            nxt = (int(now // 300) + 1) * 300 + 20
+            if nxt + 30 - START > RUN_MINUTES * 60:
                 print("[info] run window over, exiting")
                 return
             time.sleep(max(0, nxt - now))
