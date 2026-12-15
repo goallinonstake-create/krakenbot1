@@ -28,7 +28,10 @@
   "tp1": 0.3237,
   "tp2": 0.3214,
   "risk_pct": 1.39,
-  "status": "open"
+  "status": "loss",
+  "r": -1.0,
+  "closed": 1797325800,
+  "net_r": -1.06
  },
  {
   "id": "LTC/USD-15m-LONG-1797317100",
@@ -73,7 +76,10 @@
   "tp1": 0.569,
   "tp2": 0.5599999999999999,
   "risk_pct": 3.02,
-  "status": "open"
+  "status": "loss",
+  "r": -1.0,
+  "closed": 1797325200,
+  "net_r": -1.03
  },
  {
   "id": "HYPE/USD-15m-SHORT-1797318900",
@@ -115,7 +121,10 @@
   "tp1": 0.044815,
   "tp2": 0.0446,
   "risk_pct": 0.95,
-  "status": "open"
+  "status": "loss",
+  "r": -1.0,
+  "closed": 1797325800,
+  "net_r": -1.08
  },
  {
   "id": "ICP/USD-15m-SHORT-1797319800",
@@ -129,7 +138,10 @@
   "tp1": 1.353,
   "tp2": 1.345,
   "risk_pct": 1.16,
-  "status": "open"
+  "status": "loss",
+  "r": -1.0,
+  "closed": 1797325500,
+  "net_r": -1.07
  },
  {
   "id": "PENDLE/USD-15m-SHORT-1797319800",
@@ -157,7 +169,10 @@
   "tp1": 0.0028510000000000002,
   "tp2": 0.00282,
   "risk_pct": 2.11,
-  "status": "open"
+  "status": "loss",
+  "r": -1.0,
+  "closed": 1797325500,
+  "net_r": -1.04
  },
  {
   "id": "POPCAT/USD-15m-SHORT-1797319800",
@@ -171,7 +186,10 @@
   "tp1": 0.022045000000000002,
   "tp2": 0.021910000000000002,
   "risk_pct": 1.2,
-  "status": "open"
+  "status": "loss",
+  "r": -1.0,
+  "closed": 1797326700,
+  "net_r": -1.07
  },
  {
   "id": "WIF/USD-15m-SHORT-1797319800",
@@ -185,7 +203,10 @@
   "tp1": 0.0996,
   "tp2": 0.0986,
   "risk_pct": 1.95,
-  "status": "open"
+  "status": "loss",
+  "r": -1.0,
+  "closed": 1797326700,
+  "net_r": -1.04
  },
  {
   "id": "JUP/USD-15m-SHORT-1797320700",
@@ -199,7 +220,10 @@
   "tp1": 0.17887,
   "tp2": 0.17815,
   "risk_pct": 0.8,
-  "status": "open"
+  "status": "loss",
+  "r": -1.0,
+  "closed": 1797325200,
+  "net_r": -1.1
  },
  {
   "id": "XLM/USD-15m-SHORT-1797324300",
@@ -213,7 +237,10 @@
   "tp1": 0.11632,
   "tp2": 0.11594200000000002,
   "risk_pct": 0.64,
-  "status": "open"
+  "status": "loss",
+  "r": -1.0,
+  "closed": 1797325200,
+  "net_r": -1.12
  },
  {
   "id": "TRX/USD-15m-LONG-1797325200",
@@ -227,6 +254,48 @@
   "tp1": 0.278972,
   "tp2": 0.279528,
   "risk_pct": 0.4,
+  "status": "open"
+ },
+ {
+  "id": "AAVE/USD-15m-SHORT-1797330600",
+  "pair": "AAVE/USD",
+  "key": "AAVEUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797330600,
+  "entry": 86.41,
+  "stop": 87.71,
+  "tp1": 84.46000000000001,
+  "tp2": 83.81,
+  "risk_pct": 1.5,
+  "status": "open"
+ },
+ {
+  "id": "ARB/USD-15m-SHORT-1797330600",
+  "pair": "ARB/USD",
+  "key": "ARBUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797330600,
+  "entry": 0.0973,
+  "stop": 0.0994,
+  "tp1": 0.09414999999999998,
+  "tp2": 0.09309999999999999,
+  "risk_pct": 2.16,
+  "status": "open"
+ },
+ {
+  "id": "APT/USD-15m-SHORT-1797332400",
+  "pair": "APT/USD",
+  "key": "APTUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797332400,
+  "entry": 0.3197,
+  "stop": 0.3245,
+  "tp1": 0.31249999999999994,
+  "tp2": 0.31009999999999993,
+  "risk_pct": 1.5,
   "status": "open"
  }
 ]
