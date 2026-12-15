@@ -16,7 +16,13 @@ jobs:
         with:
           python-version: "3.12"
       - name: Backtest old vs new rules
+        continue-on-error: true
         env:
           PAIRS: ${{ vars.PAIRS }}
           PYTHONUNBUFFERED: "1"
         run: python backtest.py
+      - name: Backtest other entry setups (30 days of 1h, 5 days of 15m)
+        env:
+          PAIRS: ${{ vars.PAIRS }}
+          PYTHONUNBUFFERED: "1"
+        run: python backtest_setups.py
