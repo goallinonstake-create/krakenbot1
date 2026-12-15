@@ -5,6 +5,9 @@ on:
     - cron: "*/30 * * * *"   # each run stays on for 29 min and scans right after every 15m close
   workflow_dispatch: {}      # lets you start a scan by hand from the Actions tab
 
+permissions:
+  contents: write   # lets the run save signals.json (the paper-trade log) back to the repo
+
 concurrency:
   group: kraken-scan
   cancel-in-progress: false
@@ -41,3 +44,15 @@ jobs:
         with:
           path: state.json
           key: scan-state-${{ github.run_id }}
+
+      - name: Save signal log
+        if: always()
+        run: |
+          if [ -f signals.json ] && [ -n "$(git status --porcelain signals.json)" ]; then
+            git config user.name "kraken-scanner"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add signals.json
+            git commit -m "Update signal log"
+            git pull --rebase
+            git push
+          fi

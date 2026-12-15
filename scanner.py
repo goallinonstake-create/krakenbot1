@@ -151,9 +151,12 @@ def top_usd_pairs(n):
     return [(ws, key) for _, ws, key in rows[:n]]
 
 
-def ohlc(pair_key, interval):
+def ohlc(pair_key, interval, since=None):
     """Returns list of candles [time, open, high, low, close, vwap, volume]."""
-    res = get(KRAKEN + "/OHLC?pair=%s&interval=%d" % (pair_key, interval))
+    url = KRAKEN + "/OHLC?pair=%s&interval=%d" % (pair_key, interval)
+    if since:
+        url += "&since=%d" % int(since)
+    res = get(url)
     # result has the data under the pair key plus a 'last' field
     for k, v in res.items():
         if k == "last":
@@ -270,6 +273,120 @@ def mark_alerted(state, pair, side):
     state["%s:%s" % (pair, side)] = time.time()
 
 
+LOG_FILE = os.path.join(HERE, "signals.json")
+FEE_RATE = float(CFG.get("FEE_RATE", "0.0004"))     # per side, of notional
+EXPIRE_HOURS = float(CFG.get("EXPIRE_HOURS", "48"))
+
+
+def post_text(text):
+    if not WEBHOOK:
+        print("[discord] " + text)
+        return
+    payload = json.dumps({"content": text}).encode("utf-8")
+    req = urllib.request.Request(WEBHOOK, data=payload,
+                                 headers={"Content-Type": "application/json",
+                                          "User-Agent": UA})
+    try:
+        urllib.request.urlopen(req, timeout=20)
+    except urllib.error.HTTPError as e:
+        print("[warn] discord post failed: %s" % e.code)
+
+
+def load_log():
+    try:
+        return json.load(open(LOG_FILE))
+    except Exception:
+        return []
+
+
+def save_log(log):
+    json.dump(log, open(LOG_FILE, "w"), indent=1)
+
+
+def log_signal(s, key, candle_time):
+    """Record a sent signal as a paper trade, filled at the alert's entry."""
+    log = load_log()
+    log.append({
+        "id": "%s-%s-%s-%d" % (s["pair"], s.get("tf", "15m"), s["side"], int(candle_time)),
+        "pair": s["pair"], "key": key, "tf": s.get("tf", "15m"), "side": s["side"],
+        "time": int(candle_time), "entry": s["entry"], "stop": s["invalid"],
+        "tp1": s["tp1"], "tp2": s["tp2"], "risk_pct": s["risk_pct"],
+        "status": "open",
+    })
+    save_log(log)
+
+
+def _fee_r(t):
+    # round-trip fees expressed in R (1R = the distance to the stop)
+    return 2 * FEE_RATE / (t["risk_pct"] / 100.0) if t["risk_pct"] else 0
+
+
+def check_outcomes():
+    """Walk 5m candles after each open paper trade. Stop first if both hit in one
+    candle (the cautious read). TP1 at 1.5R is the 'win' line."""
+    log = load_log()
+    changed = []
+    for t in log:
+        if t.get("status") != "open":
+            continue
+        try:
+            candles = ohlc(t["key"], 5, since=t["time"])
+            time.sleep(1.1)
+        except Exception as e:
+            print("[warn] outcome check %s failed: %s" % (t["pair"], e))
+            continue
+        short = t["side"] == "SHORT"
+        result = None
+        for c in candles[:-1]:              # closed candles only
+            if c[0] < t["time"]:
+                continue
+            hi, lo = c[2], c[3]
+            hit_stop = hi >= t["stop"] if short else lo <= t["stop"]
+            hit_tp1 = lo <= t["tp1"] if short else hi >= t["tp1"]
+            if hit_stop:
+                result = ("loss", -1.0, c[0])
+                break
+            if hit_tp1:
+                result = ("win", 1.5, c[0])
+                break
+        if not result and time.time() - t["time"] > EXPIRE_HOURS * 3600 and candles:
+            last = candles[-1][4]
+            risk = abs(t["entry"] - t["stop"])
+            r = ((t["entry"] - last) if short else (last - t["entry"])) / risk if risk else 0
+            result = ("expired", round(r, 2), candles[-1][0])
+        if result:
+            t["status"], t["r"], t["closed"] = result[0], result[1], int(result[2])
+            t["net_r"] = round(result[1] - _fee_r(t), 2)
+            changed.append(t)
+    if changed:
+        save_log(log)
+        for t in changed:
+            post_result(t, log)
+    return len(changed)
+
+
+def tally(log):
+    done = [t for t in log if t.get("status") in ("win", "loss", "expired")]
+    wins = sum(1 for t in done if t["status"] == "win")
+    losses = sum(1 for t in done if t["status"] == "loss")
+    net_r = sum(t.get("net_r", 0) for t in done)
+    open_n = sum(1 for t in log if t.get("status") == "open")
+    return wins, losses, len(done), net_r, open_n
+
+
+def post_result(t, log):
+    icon = {"win": "\u2705 WIN", "loss": "\u274C LOSS", "expired": "\u23F3 EXPIRED"}[t["status"]]
+    pair = t["pair"].replace("XBT/", "BTC/").replace("XDG/", "DOGE/")
+    mins = (t["closed"] - t["time"]) // 60
+    w, l, n, net_r, open_n = tally(log)
+    rate = (100.0 * w / (w + l)) if (w + l) else 0
+    post_text(
+        "%s  %s %s (%s)  %+.2fR after fees = %+.0f USD  ·  took %dh%02dm\n"
+        "Paper record: %d trades, %dW %dL (%.0f%% wins), net %+.2fR = %+.0f USD at $%.0f risk  ·  %d open"
+        % (icon, pair, t["side"].lower(), t["tf"], t["net_r"], t["net_r"] * RISK_USD,
+           mins // 60, mins % 60, n, w, l, rate, net_r, net_r * RISK_USD, RISK_USD, open_n))
+
+
 def send_discord(s):
     if not WEBHOOK:
         print("[warn] no DISCORD_WEBHOOK set; printing instead")
@@ -348,6 +465,7 @@ def scan_focus(pairs, state):
         if s and not recently_alerted(state, s["pair"] + ":5m", s["side"],
                                       FOCUS_COOLDOWN_HOURS):
             send_discord(s)
+            log_signal(s, key, c5[-1][0] + 300)
             mark_alerted(state, s["pair"] + ":5m", s["side"])
             hits += 1
     return hits
@@ -375,6 +493,7 @@ def scan_once(pairs, state):
         s = evaluate(ws, c15, c4h)
         if s and not recently_alerted(state, s["pair"], s["side"]):
             send_discord(s)
+            log_signal(s, key, c15[-1][0] + 900)
             mark_alerted(state, s["pair"], s["side"])
             hits += 1
     return hits
@@ -432,6 +551,10 @@ def main():
                 n = 0
             n += scan_focus(pairs, state)
             save_state(state)
+            try:
+                check_outcomes()
+            except Exception as e:
+                print("[warn] outcome check failed: %s" % e)
             print("[%s] scan done, %d new signal(s)"
                   % (datetime.now(timezone.utc).strftime("%H:%M"), n))
         if RUN_ONCE:
