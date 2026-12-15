@@ -200,5 +200,33 @@
   "tp2": 0.17815,
   "risk_pct": 0.8,
   "status": "open"
+ },
+ {
+  "id": "XLM/USD-15m-SHORT-1797324300",
+  "pair": "XLM/USD",
+  "key": "XXLMZUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797324300,
+  "entry": 0.117454,
+  "stop": 0.11821,
+  "tp1": 0.11632,
+  "tp2": 0.11594200000000002,
+  "risk_pct": 0.64,
+  "status": "open"
+ },
+ {
+  "id": "TRX/USD-15m-LONG-1797325200",
+  "pair": "TRX/USD",
+  "key": "TRXUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797325200,
+  "entry": 0.277304,
+  "stop": 0.276192,
+  "tp1": 0.278972,
+  "tp2": 0.279528,
+  "risk_pct": 0.4,
+  "status": "open"
  }
 ]
