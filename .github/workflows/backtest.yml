@@ -1,7 +1,12 @@
 name: kraken-backtest
 
 on:
-  workflow_dispatch: {}   # start by hand from the Actions tab; replays the last week of candles
+  workflow_dispatch:      # start by hand from the Actions tab; replays recent candles
+    inputs:
+      mr_only:
+        description: "Only run the mean reversion stress test"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -16,13 +21,22 @@ jobs:
         with:
           python-version: "3.12"
       - name: Backtest old vs new rules
+        if: ${{ !inputs.mr_only }}
         continue-on-error: true
         env:
           PAIRS: ${{ vars.PAIRS }}
           PYTHONUNBUFFERED: "1"
         run: python backtest.py
       - name: Backtest other entry setups (30 days of 1h, 5 days of 15m)
+        if: ${{ !inputs.mr_only }}
         env:
           PAIRS: ${{ vars.PAIRS }}
+          PYTHONUNBUFFERED: "1"
+        run: python backtest_setups.py
+      - name: Mean reversion stress test (4h, 1h, 15m)
+        if: ${{ inputs.mr_only }}
+        env:
+          PAIRS: ${{ vars.PAIRS }}
+          MR_ONLY: "1"
           PYTHONUNBUFFERED: "1"
         run: python backtest_setups.py

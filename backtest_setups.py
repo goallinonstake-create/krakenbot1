@@ -68,16 +68,16 @@ def make_setups(c, c4h, bar):
             return "SHORT", closes[i] + k * a
         return None
 
-    def meanrev(i, k=1.5):
+    def meanrev(i, k=1.5, sdk=2.5, rlo=30):
         """Stretched 2.5 std devs away from the 20-bar mean with RSI extreme,
         only in the direction of the bigger trend (EMA200 on this timeframe)."""
         w = closes[i - 19:i + 1]
         m = sum(w) / 20.0
         sd = (sum((x - m) ** 2 for x in w) / 20.0) ** 0.5
         a = atr_at(c, i)
-        if closes[i] > e200[i] and closes[i] < m - 2.5 * sd and r14[i] < 30:
+        if closes[i] > e200[i] and closes[i] < m - sdk * sd and r14[i] < rlo:
             return "LONG", closes[i] - k * a
-        if closes[i] < e200[i] and closes[i] > m + 2.5 * sd and r14[i] > 70:
+        if closes[i] < e200[i] and closes[i] > m + sdk * sd and r14[i] > 100 - rlo:
             return "SHORT", closes[i] + k * a
         return None
 
@@ -92,7 +92,30 @@ def make_setups(c, c4h, bar):
             return "SHORT", closes[i] + k * a
         return None
 
-    return {"breakout": breakout, "meanrev": meanrev, "trendpull": trendpull}
+    def mr_loose(i):
+        return meanrev(i, sdk=2.0, rlo=35)
+
+    def mr_tight(i):
+        return meanrev(i, sdk=3.0, rlo=25)
+
+    def mr_wide_stop(i):
+        return meanrev(i, k=2.5)
+
+    def mr_no_trend(i):
+        """Mean reversion without the EMA200 direction rule."""
+        w = closes[i - 19:i + 1]
+        m = sum(w) / 20.0
+        sd = (sum((x - m) ** 2 for x in w) / 20.0) ** 0.5
+        a = atr_at(c, i)
+        if closes[i] < m - 2.5 * sd and r14[i] < 30:
+            return "LONG", closes[i] - 1.5 * a
+        if closes[i] > m + 2.5 * sd and r14[i] > 70:
+            return "SHORT", closes[i] + 1.5 * a
+        return None
+
+    return {"breakout": breakout, "meanrev": meanrev, "trendpull": trendpull,
+            "mr_loose": mr_loose, "mr_tight": mr_tight, "mr_wide_stop": mr_wide_stop,
+            "mr_no_trend": mr_no_trend}
 
 
 def candidates(data, which, bar, setup):
@@ -186,6 +209,10 @@ def main():
             print("[warn] %s: %s" % (ws, e))
             time.sleep(2)
 
+    import os
+    if os.environ.get("MR_ONLY"):
+        mr_main(data)
+        return
     for which, bar, cool, exp in (("1h", 3600, 12 * 3600, 96 * 3600),
                                   ("15m", 900, 6 * 3600, 48 * 3600)):
         any_c = next(iter(data.values()))[which]
@@ -217,6 +244,29 @@ def main():
                                       "entry": s["entry"], "stop": s["invalid"], "c": c})
             cands.sort(key=lambda x: x["t"])
             run(cands, "15m old pullback (v2 cap) TP 1.5R", 1.5, 900, cool, exp)
+
+
+
+def mr_main(data):
+    """Stress test of mean reversion: other settings, no cap, and 4h history."""
+    for which, bar, cool, exp in (("4h", 14400, 24 * 3600, 10 * 86400),
+                                  ("1h", 3600, 12 * 3600, 96 * 3600),
+                                  ("15m", 900, 6 * 3600, 48 * 3600)):
+        any_c = next(iter(data.values()))[which]
+        print("\n=== mean reversion on %s candles, about %.1f days replayed ==="
+              % (which, (any_c[-1][0] - any_c[210][0]) / 86400.0))
+        for setup in ("meanrev", "mr_loose", "mr_tight", "mr_wide_stop", "mr_no_trend"):
+            cands = candidates(data, which, bar, setup)
+            if not cands:
+                print("%s %s: no signals" % (which, setup))
+                continue
+            mid = (cands[0]["t"] + cands[-1]["t"]) / 2
+            for tp, cap in ((1.5, 2), (2.0, 2), (2.0, None)):
+                nm = "%s %s TP %.1fR %s" % (which, setup, tp, "cap 2" if cap else "no cap")
+                run(cands, nm, tp, bar, cool, exp, cap=cap)
+                a = run(cands, "", tp, bar, cool, exp, cap=cap, t_to=mid, quiet=True)
+                b = run(cands, "", tp, bar, cool, exp, cap=cap, t_from=mid, quiet=True)
+                print("%38s first half %+6.1fR   second half %+6.1fR" % ("", a, b))
 
 
 if __name__ == "__main__":
