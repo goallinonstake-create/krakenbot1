@@ -718,5 +718,22 @@
   "r": -1.0,
   "closed": 1797433500,
   "net_r": -1.12
+ },
+ {
+  "id": "FLOKI/USD-15m-LONG-v2-1797435900",
+  "pair": "FLOKI/USD",
+  "key": "FLOKIUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797435900,
+  "entry": 1.463e-05,
+  "stop": 1.438e-05,
+  "tp1": 1.5005000000000003e-05,
+  "tp2": 1.5130000000000003e-05,
+  "risk_pct": 1.71,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
