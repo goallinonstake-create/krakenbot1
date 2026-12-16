@@ -960,5 +960,22 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "DOT/USD-15m-SHORT-v2-1797461100",
+  "pair": "DOT/USD",
+  "key": "DOTUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797461100,
+  "entry": 0.525,
+  "stop": 0.5327,
+  "tp1": 0.5134500000000002,
+  "tp2": 0.5096000000000002,
+  "risk_pct": 1.47,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
