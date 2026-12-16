@@ -515,5 +515,22 @@
   "r": 1.5,
   "closed": 1797390000,
   "net_r": 1.38
+ },
+ {
+  "id": "ALGO/USD-15m-LONG-1797392700",
+  "pair": "ALGO/USD",
+  "key": "ALGOUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797392700,
+  "entry": 0.09997,
+  "stop": 0.09808,
+  "tp1": 0.10280500000000001,
+  "tp2": 0.10375000000000001,
+  "risk_pct": 1.89,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
