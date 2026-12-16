@@ -738,5 +738,22 @@
   "r": 1.5,
   "closed": 1797439800,
   "net_r": 1.45
+ },
+ {
+  "id": "LIGHTER/USD-15m-LONG-v2-1797440400",
+  "pair": "LIGHTER/USD",
+  "key": "LIGHTERUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797440400,
+  "entry": 2.126,
+  "stop": 2.074,
+  "tp1": 2.2039999999999997,
+  "tp2": 2.23,
+  "risk_pct": 2.45,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
