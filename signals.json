@@ -384,8 +384,11 @@
   "tp1": 0.2808275,
   "tp2": 0.28151800000000005,
   "risk_pct": 0.5,
-  "status": "open",
-  "rules": 2
+  "status": "win",
+  "rules": 2,
+  "r": 1.5,
+  "closed": 1797393600,
+  "net_r": 1.34
  },
  {
   "id": "PENDLE/USD-15m-SHORT-1797354900",
@@ -528,9 +531,12 @@
   "tp1": 0.10280500000000001,
   "tp2": 0.10375000000000001,
   "risk_pct": 1.89,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797395400,
+  "net_r": -1.04
  }
 ]
