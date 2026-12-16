@@ -538,5 +538,22 @@
   "r": -1.0,
   "closed": 1797395400,
   "net_r": -1.04
+ },
+ {
+  "id": "LTC/USD-15m-LONG-1797408000",
+  "pair": "LTC/USD",
+  "key": "XLTCZUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797408000,
+  "entry": 42.21,
+  "stop": 41.57,
+  "tp1": 43.17,
+  "tp2": 43.49,
+  "risk_pct": 1.52,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
