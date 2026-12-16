@@ -65,8 +65,10 @@ RSI_SHORT = float(CFG.get("RSI_SHORT", "55"))                  # cross down thro
 MIN_NOTIONAL_24H = float(CFG.get("MIN_NOTIONAL_24H", "1000000"))
 COOLDOWN_HOURS = float(CFG.get("COOLDOWN_HOURS", "6"))
 # Optional hard override of the pair list: comma-separated Kraken wsnames e.g. "BTC/USD,ETH/USD"
-# Focus pairs (default BTC) also get a faster, looser check: 5m candles with the 1h trend.
-FOCUS_PAIRS = [p.strip().upper() for p in CFG.get("FOCUS_PAIRS", "BTC").split(",") if p.strip()]
+# Focus pairs get a faster, looser check: 5m candles with the 1h trend. Off by
+# default since Dec 16: on 60 days of BTC 5m it lost 36.6R over 361 trades.
+# Set FOCUS_PAIRS=BTC to turn it back on.
+FOCUS_PAIRS = [p.strip().upper() for p in CFG.get("FOCUS_PAIRS", "").split(",") if p.strip()]
 FOCUS_PULLBACK_PCT = float(CFG.get("FOCUS_PULLBACK_PCT", "0.4")) / 100.0
 FOCUS_VOLUME_MULT = float(CFG.get("FOCUS_VOLUME_MULT", "1.2"))
 FOCUS_COOLDOWN_HOURS = float(CFG.get("FOCUS_COOLDOWN_HOURS", "2"))
@@ -797,6 +799,7 @@ START = time.time()
 def main():
     print("Kraken signal scanner starting. Interval %d min, top %d USD pairs."
           % (SCAN_INTERVAL_MIN, TOP_N))
+    print("[info] fast 5m check: %s" % (", ".join(FOCUS_PAIRS) if FOCUS_PAIRS else "off"))
     state = load_state()
     pairs = []
     last_universe = 0
