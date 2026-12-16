@@ -314,7 +314,8 @@ def log_signal(s, key, candle_time):
     """Record a sent signal as a paper trade, filled at the alert's entry."""
     log = load_log()
     log.append({
-        "id": "%s-%s-%s-%d" % (s["pair"], s.get("tf", "15m"), s["side"], int(candle_time)),
+        "id": "%s-%s-%s-v%d-%d" % (s["pair"], s.get("tf", "15m"), s["side"],
+                                    s.get("rules", RULES_VERSION), int(candle_time)),
         "pair": s["pair"], "key": key, "tf": s.get("tf", "15m"), "side": s["side"],
         "time": int(candle_time), "entry": s["entry"], "stop": s["invalid"],
         "tp1": s["tp1"], "tp2": s["tp2"], "risk_pct": s["risk_pct"],
@@ -557,6 +558,142 @@ def mr_signal(c):
     return None
 
 
+# ----------------------------- rules v4: volume exhaustion -----------------------------
+# Added Dec 16 as its own paper test. A candle closes on at least 2x its 20-candle
+# average volume with RSI14 below 30 while price is above its 200 EMA (buy the
+# panic dip in an uptrend), or RSI above 70 below the 200 EMA (short the spike in
+# a downtrend). Stop 1.5 ATR, target 2R, max 2 open per side. Backtest with fees
+# and stop-first: Coinbase 1h, 111 days, 82 trades, 38% wins, +8.2R (halves
+# +3.7R / +4.5R); Kraken 4h, 85 days, 21 trades, +11.5R; Coinbase 4h 17 trades,
+# +12.6R. Volume breakouts and
+# every BTC 5m scalp setup tested lost money, so they are not in the bot.
+VOL_RULES = 4
+VOL_MULT_EXH = float(CFG.get("VOL_EXHAUST_MULT", "2"))
+VOL_MAX_OPEN_PER_SIDE = int(CFG.get("VOL_MAX_OPEN_PER_SIDE", "2"))
+VOL_EXPIRE = {"1h": 96, "4h": 240}
+
+
+def vol_signal(c):
+    """c = closed candles. Returns (side, atr, rsi, volume ratio) or None."""
+    vols = [x[6] for x in c]
+    avg = sum(vols[-21:-1]) / 20.0
+    if avg <= 0 or vols[-1] < VOL_MULT_EXH * avg:
+        return None
+    closes = [x[4] for x in c]
+    e200 = ema(closes, 200)[-1]
+    r = rsi(closes, 14)[-1]
+    price = closes[-1]
+    if price > e200 and r < 30:
+        return "LONG", atr(c), r, vols[-1] / avg
+    if price < e200 and r > 70:
+        return "SHORT", atr(c), r, vols[-1] / avg
+    return None
+
+
+def vol_open_counts():
+    n = {"LONG": 0, "SHORT": 0}
+    for t in load_log():
+        if t.get("status") == "open" and t.get("rules") == VOL_RULES:
+            n[t["side"]] += 1
+    return n
+
+
+def check_vol(ws, key, tf, closed, forming, state, cool, open_n):
+    """Rules v4 on candles scan_mr already fetched. Returns 1 if it alerted."""
+    try:
+        r = vol_signal(closed)
+    except Exception as e:
+        print("[warn] %s %s volume check failed: %s" % (ws, tf, e))
+        return 0
+    if not r:
+        return 0
+    side, a, rv, ratio = r
+    if recently_alerted(state, ws + ":vol" + tf, side, cool):
+        return 0
+    if open_n[side] >= VOL_MAX_OPEN_PER_SIDE:
+        print("[skip] %s %s volume %s: already %d open" % (ws, side, tf, open_n[side]))
+        return 0
+    entry = forming[4]
+    d = 1 if side == "LONG" else -1
+    risk = 1.5 * a
+    s = sig(ws, side, entry, entry - d * risk, rv, tf)
+    s.update(tp1=entry + d * 2.0 * risk, tp2=entry + d * 2.5 * risk,
+             tp_r=2.0, rules=VOL_RULES, expire_h=VOL_EXPIRE[tf],
+             label="volume spike %.1fx normal on %s candles with RSI stretched" % (ratio, tf))
+    send_discord(s)
+    log_signal(s, key, int(time.time()))
+    mark_alerted(state, ws + ":vol" + tf, side)
+    open_n[side] += 1
+    return 1
+
+
+# ----------------------------- rules v5: 4h volume climax -----------------------------
+# Added Dec 16 as its own paper test. A 4h candle on at least 3x its 20-candle
+# average volume, at least 1.2 ATR tall, makes a new 20-candle low but closes in
+# its upper half (or a new high, closing in its lower half): a flush that got
+# bought (or a spike that got sold). Fade it with the stop just past the wick,
+# target 1.5R, max 2 open per side. Backtest with fees and stop-first, 85 days of
+# 4h: Kraken 82 trades, 47% wins, +14.9R (halves +8.9R / +4.7R); Coinbase 88
+# trades, 45% wins, +11.1R (halves +2.7R / +8.9R). On 1h and 15m it lost.
+CLX_RULES = 5
+CLX_MULT = float(CFG.get("CLIMAX_VOLUME_MULT", "3"))
+CLX_MAX_OPEN_PER_SIDE = int(CFG.get("CLIMAX_MAX_OPEN_PER_SIDE", "2"))
+
+
+def climax_signal(c):
+    """c = closed 4h candles. Returns (side, wick stop, atr, volume ratio) or None."""
+    if len(c) < 22:
+        return None
+    x = c[-1]
+    avg = sum(y[6] for y in c[-21:-1]) / 20.0
+    if avg <= 0 or x[6] < CLX_MULT * avg:
+        return None
+    a = atr(c)
+    rng = x[2] - x[3]
+    if rng <= 0 or rng < 1.2 * a:
+        return None
+    pos = (x[4] - x[3]) / rng
+    lo = min(y[3] for y in c[-21:-1])
+    hi = max(y[2] for y in c[-21:-1])
+    if x[3] < lo and pos >= 0.5:
+        return "LONG", x[3] - 0.1 * a, a, x[6] / avg
+    if x[2] > hi and pos <= 0.5:
+        return "SHORT", x[2] + 0.1 * a, a, x[6] / avg
+    return None
+
+
+def check_climax(ws, key, closed, forming, state, open_n):
+    try:
+        r = climax_signal(closed)
+    except Exception as e:
+        print("[warn] %s climax check failed: %s" % (ws, e))
+        return 0
+    if not r:
+        return 0
+    side, stop, a, ratio = r
+    entry = forming[4]
+    d = 1 if side == "LONG" else -1
+    risk = d * (entry - stop)
+    if risk <= 0 or risk / entry < 0.002:
+        print("[skip] %s %s 4h volume climax: price already at the stop" % (ws, side))
+        return 0
+    if recently_alerted(state, ws + ":clx4h", side, 24):
+        return 0
+    if open_n[side] >= CLX_MAX_OPEN_PER_SIDE:
+        print("[skip] %s %s 4h volume climax: already %d open" % (ws, side, open_n[side]))
+        return 0
+    s = sig(ws, side, entry, stop, rsi([x[4] for x in closed], 14)[-1], "4h")
+    s.update(tp1=entry + d * 1.5 * risk, tp2=entry + d * 2.0 * risk,
+             tp_r=1.5, rules=CLX_RULES, expire_h=240,
+             label="4h volume climax %.1fx normal, wick %s then reversed"
+             % (ratio, "flushed lows" if side == "LONG" else "spiked highs"))
+    send_discord(s)
+    log_signal(s, key, int(time.time()))
+    mark_alerted(state, ws + ":clx4h", side)
+    open_n[side] += 1
+    return 1
+
+
 def scan_mr(pairs, state):
     """Check each coin once per new 1h and 4h close. Entry is the live price when
     the alert goes out, so the paper result is one you could actually take."""
@@ -574,6 +711,11 @@ def scan_mr(pairs, state):
         for t in load_log():
             if t.get("status") == "open" and t.get("rules") == MR_RULES:
                 open_n[t["side"]] += 1
+        vol_n = vol_open_counts()
+        clx_n = {"LONG": 0, "SHORT": 0}
+        for t in load_log():
+            if t.get("status") == "open" and t.get("rules") == CLX_RULES:
+                clx_n[t["side"]] += 1
         for ws, key in pairs:
             try:
                 c = ohlc(key, iv)
@@ -587,6 +729,9 @@ def scan_mr(pairs, state):
             forming, closed = c[-1], c[:-1]
             if closed[-1][0] + step != last_close:
                 continue      # Kraken hasn't published this close yet
+            hits += check_vol(ws, key, tf, closed, forming, state, cool, vol_n)
+            if tf == "4h":
+                hits += check_climax(ws, key, closed, forming, state, clx_n)
             r = mr_signal(closed)
             if not r:
                 continue
@@ -609,7 +754,7 @@ def scan_mr(pairs, state):
             mark_alerted(state, ws + ":mr" + tf, side)
             open_n[side] += 1
             hits += 1
-        print("[info] mean reversion %s: checked %d coins at the %s UTC close"
+        print("[info] mean reversion + volume (v3/v4/v5) %s: checked %d coins at the %s UTC close"
               % (tf, len(pairs), time.strftime("%H:%M", time.gmtime(last_close))))
     return hits
 
