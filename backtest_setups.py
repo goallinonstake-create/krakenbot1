@@ -144,15 +144,19 @@ def outcome(tr, tp_r, bar, expire):
     c, short = tr["c"], tr["side"] == "SHORT"
     risk = abs(tr["entry"] - tr["stop"])
     tp = tr["entry"] + (-1 if short else 1) * tp_r * risk
+    last = None
     for x in c[tr["i"] + 1:]:
         if x[0] - tr["t"] >= expire:
             break
+        last = x
         if (x[2] >= tr["stop"]) if short else (x[3] <= tr["stop"]):
             return "loss", -1.0, x[0] + bar
         if (x[3] <= tp) if short else (x[2] >= tp):
             return "win", tp_r, x[0] + bar
-    last = c[-1]
-    if last[0] - tr["t"] >= expire - bar:
+    # Expired: value the trade at the close of the last candle inside the expiry
+    # window. (Before Dec 16 this used the last candle of the whole data set,
+    # which mis-scored expired trades on long histories.)
+    if last is not None and last[0] + bar - tr["t"] >= expire:
         r = ((tr["entry"] - last[4]) if short else (last[4] - tr["entry"])) / risk
         return "expired", r, last[0] + bar
     return "open", 0.0, None
