@@ -577,10 +577,13 @@
   "tp1": 174.91500000000002,
   "tp2": 173.52,
   "risk_pct": 1.56,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1797444300,
+  "net_r": 1.45
  },
  {
   "id": "HYPE/USD-15m-LONG-v2-1797414300",
