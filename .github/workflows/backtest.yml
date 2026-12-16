@@ -7,6 +7,10 @@ on:
         description: "Only run the mean reversion stress test"
         type: boolean
         default: false
+      volume_only:
+        description: "Only run the volume setups and BTC 5m scalp test"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -14,29 +18,35 @@ permissions:
 jobs:
   backtest:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Backtest old vs new rules
-        if: ${{ !inputs.mr_only }}
+        if: ${{ !inputs.mr_only && !inputs.volume_only }}
         continue-on-error: true
         env:
           PAIRS: ${{ vars.PAIRS }}
           PYTHONUNBUFFERED: "1"
         run: python backtest.py
       - name: Backtest other entry setups (30 days of 1h, 5 days of 15m)
-        if: ${{ !inputs.mr_only }}
+        if: ${{ !inputs.mr_only && !inputs.volume_only }}
         env:
           PAIRS: ${{ vars.PAIRS }}
           PYTHONUNBUFFERED: "1"
         run: python backtest_setups.py
       - name: Mean reversion stress test (4h, 1h, 15m)
-        if: ${{ inputs.mr_only }}
+        if: ${{ inputs.mr_only && !inputs.volume_only }}
         env:
           PAIRS: ${{ vars.PAIRS }}
           MR_ONLY: "1"
           PYTHONUNBUFFERED: "1"
         run: python backtest_setups.py
+      - name: Volume setups (all coins) and BTC-only 5m scalps
+        if: ${{ inputs.volume_only }}
+        env:
+          PAIRS: ${{ vars.PAIRS }}
+          PYTHONUNBUFFERED: "1"
+        run: python backtest_volume.py
