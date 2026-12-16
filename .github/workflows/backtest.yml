@@ -11,6 +11,10 @@ on:
         description: "Only run the volume setups and BTC 5m scalp test"
         type: boolean
         default: false
+      volume_extra:
+        description: "With volume_only: run the Coinbase 4h and BTC 15m checks instead"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -49,4 +53,5 @@ jobs:
         env:
           PAIRS: ${{ vars.PAIRS }}
           PYTHONUNBUFFERED: "1"
+          VOL_EXTRA: ${{ inputs.volume_extra && '1' || '' }}
         run: python backtest_volume.py

@@ -277,8 +277,36 @@ def cb_product(ws, products):
     return p if p in products else None
 
 
+def extra(pairs):
+    """Second check: Coinbase 4h (rolled up from 1h) for all coins, and BTC 15m
+    (rolled up from 5m) for a slower BTC scalp."""
+    products = {p["id"] for p in cb_get("/products")}
+    cb1h = {}
+    for ws, _ in pairs:
+        p = cb_product(ws, products)
+        if p:
+            try:
+                cb1h[ws] = cb_candles(p, 3600, CB_DAYS_1H)
+            except Exception as e:
+                print("[warn] Coinbase %s: %s" % (p, e))
+    print("[info] Coinbase 1h: %d coins" % len(cb1h))
+    report("Coinbase 4h volume, from %d days of 1h" % CB_DAYS_1H,
+           {w: (aggregate(c, 14400)[:-1], aggregate(c, 14400)) for w, c in cb1h.items()},
+           14400, 14400, VOLUME_SETUPS, 24 * 3600, 10 * 86400, 2, (1.5, 2.0))
+    btc5 = cb_candles("BTC-USD", 300, CB_DAYS_5M)
+    b15 = aggregate(btc5, 900)[:-1]
+    print("\n################ BTC ONLY, 15m ################")
+    report("Coinbase BTC 15m, %d days (4h trend)" % CB_DAYS_5M,
+           {"XBT/USD": (b15, aggregate(btc5, 14400))}, 900, 14400,
+           VOLUME_SETUPS + ["meanrev 2.5sd", "meanrev 2.0sd rsi35"],
+           2 * 3600, 12 * 3600, 1, (1.0, 1.5, 2.0), min_stop=0.002)
+
+
 def main():
     pairs = B.resolve_pairs()
+    if os.environ.get("VOL_EXTRA"):
+        extra(pairs)
+        return
     print("[info] %d Kraken pairs" % len(pairs))
     btc_key = next((k for ws, k in pairs if ws.startswith("XBT/")), "XXBTZUSD")
 
