@@ -1108,10 +1108,13 @@
   "tp1": 0.0919,
   "tp2": 0.09079,
   "risk_pct": 2.33,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797486600,
+  "net_r": -1.03
  },
  {
   "id": "FARTCOIN/USD-4h-SHORT-v3-1797480876",
@@ -1142,10 +1145,13 @@
   "tp1": 0.04431499999999999,
   "tp2": 0.044219999999999995,
   "risk_pct": 0.43,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797486600,
+  "net_r": -1.19
  },
  {
   "id": "VIRTUAL/USD-1h-SHORT-v4-1797484646",
@@ -1163,5 +1169,39 @@
   "rules": 4,
   "tp_r": 2.0,
   "expire_h": 96
+ },
+ {
+  "id": "S/USD-15m-SHORT-v2-1797488100",
+  "pair": "S/USD",
+  "key": "SUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797488100,
+  "entry": 0.02412,
+  "stop": 0.02427,
+  "tp1": 0.023895,
+  "tp2": 0.023819999999999997,
+  "risk_pct": 0.62,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "BNB/USD-15m-SHORT-v2-1797489000",
+  "pair": "BNB/USD",
+  "key": "BNBUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797489000,
+  "entry": 433.86,
+  "stop": 434.72,
+  "tp1": 432.57,
+  "tp2": 432.14,
+  "risk_pct": 0.2,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
