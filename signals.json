@@ -1626,5 +1626,22 @@
   "r": 1.5,
   "closed": 1797536400,
   "net_r": 1.43
+ },
+ {
+  "id": "ONDO/USD-15m-SHORT-v2-1797543000",
+  "pair": "ONDO/USD",
+  "key": "ONDOUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797543000,
+  "entry": 0.21207,
+  "stop": 0.21398,
+  "tp1": 0.20920500000000003,
+  "tp2": 0.20825000000000002,
+  "risk_pct": 0.9,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
