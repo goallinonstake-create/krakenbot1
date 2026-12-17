@@ -1545,10 +1545,13 @@
   "tp1": 434.3021428571429,
   "tp2": 432.0676785714286,
   "risk_pct": 1.01,
-  "status": "open",
+  "status": "win",
   "rules": 4,
   "tp_r": 2.0,
-  "expire_h": 96
+  "expire_h": 96,
+  "r": 2.0,
+  "closed": 1797550200,
+  "net_r": 1.92
  },
  {
   "id": "NEAR/USD-15m-SHORT-v2-1797521400",
@@ -1659,10 +1662,13 @@
   "tp1": 0.07207,
   "tp2": 0.07297,
   "risk_pct": 2.59,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797550500,
+  "net_r": -1.03
  },
  {
   "id": "XLM/USD-15m-LONG-v2-1797545700",
