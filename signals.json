@@ -834,10 +834,13 @@
   "tp1": 0.008990821428571426,
   "tp2": 0.008734428571428568,
   "risk_pct": 5.25,
-  "status": "open",
+  "status": "loss",
   "rules": 5,
   "tp_r": 1.5,
-  "expire_h": 240
+  "expire_h": 240,
+  "r": -1.0,
+  "closed": 1797495300,
+  "net_r": -1.02
  },
  {
   "id": "BONK/USD-4h-SHORT-v5-1797453182",
@@ -1182,10 +1185,13 @@
   "tp1": 0.023895,
   "tp2": 0.023819999999999997,
   "risk_pct": 0.62,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1797497700,
+  "net_r": 1.37
  },
  {
   "id": "BNB/USD-15m-SHORT-v2-1797489000",
@@ -1219,10 +1225,13 @@
   "tp1": 0.05797000000000001,
   "tp2": 0.05775000000000001,
   "risk_pct": 0.75,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797495900,
+  "net_r": -1.11
  },
  {
   "id": "LTC/USD-15m-LONG-v2-1797494400",
@@ -1257,5 +1266,22 @@
   "rules": 4,
   "tp_r": 2.0,
   "expire_h": 240
+ },
+ {
+  "id": "GRASS/USD-15m-SHORT-v2-1797498000",
+  "pair": "GRASS/USD",
+  "key": "GRASSUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797498000,
+  "entry": 0.2963,
+  "stop": 0.3011,
+  "tp1": 0.2891,
+  "tp2": 0.28670000000000007,
+  "risk_pct": 1.62,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
