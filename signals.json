@@ -1016,10 +1016,13 @@
   "tp1": 0.14655,
   "tp2": 0.14586000000000002,
   "risk_pct": 0.93,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797472800,
+  "net_r": -1.09
  },
  {
   "id": "WIF/USD-15m-SHORT-v2-1797471000",
@@ -1040,5 +1043,42 @@
   "r": -1.0,
   "closed": 1797471600,
   "net_r": -1.42
+ },
+ {
+  "id": "MON/USD-15m-SHORT-v2-1797473700",
+  "pair": "MON/USD",
+  "key": "MONUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797473700,
+  "entry": 0.00718,
+  "stop": 0.00722,
+  "tp1": 0.00712,
+  "tp2": 0.0070999999999999995,
+  "risk_pct": 0.56,
+  "status": "loss",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797474600,
+  "net_r": -1.14
+ },
+ {
+  "id": "ATOM/USD-15m-SHORT-v2-1797474600",
+  "pair": "ATOM/USD",
+  "key": "ATOMUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797474600,
+  "entry": 0.928,
+  "stop": 0.9321,
+  "tp1": 0.9218500000000001,
+  "tp2": 0.9198000000000001,
+  "risk_pct": 0.44,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
