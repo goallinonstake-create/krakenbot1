@@ -1643,5 +1643,39 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "FARTCOIN/USD-15m-LONG-v2-1797545700",
+  "pair": "FARTCOIN/USD",
+  "key": "FARTCOINUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797545700,
+  "entry": 0.06937,
+  "stop": 0.06757,
+  "tp1": 0.07207,
+  "tp2": 0.07297,
+  "risk_pct": 2.59,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "XLM/USD-15m-LONG-v2-1797545700",
+  "pair": "XLM/USD",
+  "key": "XXLMZUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797545700,
+  "entry": 0.121639,
+  "stop": 0.120578,
+  "tp1": 0.12323049999999999,
+  "tp2": 0.12376099999999998,
+  "risk_pct": 0.87,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
