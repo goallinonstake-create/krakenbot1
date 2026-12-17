@@ -1562,10 +1562,13 @@
   "tp1": 2.2601999999999993,
   "tp2": 2.2427999999999995,
   "risk_pct": 1.5,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797526200,
+  "net_r": -1.05
  },
  {
   "id": "ZEC/USD-15m-SHORT-v2-1797521400",
