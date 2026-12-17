@@ -1129,5 +1129,39 @@
   "rules": 3,
   "tp_r": 2.0,
   "expire_h": 168
+ },
+ {
+  "id": "HBAR/USD-15m-SHORT-v2-1797483600",
+  "pair": "HBAR/USD",
+  "key": "HBARUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797483600,
+  "entry": 0.0446,
+  "stop": 0.04479,
+  "tp1": 0.04431499999999999,
+  "tp2": 0.044219999999999995,
+  "risk_pct": 0.43,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "VIRTUAL/USD-1h-SHORT-v4-1797484646",
+  "pair": "VIRTUAL/USD",
+  "key": "VIRTUALUSD",
+  "tf": "1h",
+  "side": "SHORT",
+  "time": 1797484646,
+  "entry": 0.262,
+  "stop": 0.26615714285714287,
+  "tp1": 0.2536857142857143,
+  "tp2": 0.25160714285714286,
+  "risk_pct": 1.59,
+  "status": "open",
+  "rules": 4,
+  "tp_r": 2.0,
+  "expire_h": 96
  }
 ]
