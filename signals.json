@@ -1288,10 +1288,13 @@
   "tp1": 0.2891,
   "tp2": 0.28670000000000007,
   "risk_pct": 1.62,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797519000,
+  "net_r": -1.05
  },
  {
   "id": "STX/USD-15m-SHORT-v2-1797499800",
@@ -1385,10 +1388,13 @@
   "tp1": 0.045159285714285714,
   "tp2": 0.04485660714285714,
   "risk_pct": 1.31,
-  "status": "open",
+  "status": "loss",
   "rules": 3,
   "tp_r": 2.0,
-  "expire_h": 96
+  "expire_h": 96,
+  "r": -1.0,
+  "closed": 1797518700,
+  "net_r": -1.06
  },
  {
   "id": "RENDER/USD-1h-SHORT-v4-1797509452",
@@ -1402,10 +1408,13 @@
   "tp1": 0.9999999999999999,
   "tp2": 0.9932499999999999,
   "risk_pct": 1.31,
-  "status": "open",
+  "status": "loss",
   "rules": 4,
   "tp_r": 2.0,
-  "expire_h": 96
+  "expire_h": 96,
+  "r": -1.0,
+  "closed": 1797516000,
+  "net_r": -1.06
  },
  {
   "id": "FARTCOIN/USD-4h-SHORT-v5-1797509503",
@@ -1476,10 +1485,13 @@
   "tp1": 0.0025399999999999997,
   "tp2": 0.002545,
   "risk_pct": 0.4,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797517500,
+  "net_r": -1.2
  },
  {
   "id": "ETHFI/USD-15m-LONG-v2-1797515100",
@@ -1493,10 +1505,13 @@
   "tp1": 0.36955000000000005,
   "tp2": 0.37100000000000005,
   "risk_pct": 0.79,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1797519000,
+  "net_r": 1.4
  },
  {
   "id": "SHIB/USD-15m-SHORT-v2-1797515100",
@@ -1510,9 +1525,29 @@
   "tp1": 3.1525e-06,
   "tp2": 3.1399999999999996e-06,
   "risk_pct": 0.78,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797519000,
+  "net_r": -1.1
+ },
+ {
+  "id": "BNB/USD-1h-SHORT-v4-1797519717",
+  "pair": "BNB/USD",
+  "key": "BNBUSD",
+  "tf": "1h",
+  "side": "SHORT",
+  "time": 1797519717,
+  "entry": 443.24,
+  "stop": 447.7089285714286,
+  "tp1": 434.3021428571429,
+  "tp2": 432.0676785714286,
+  "risk_pct": 1.01,
+  "status": "open",
+  "rules": 4,
+  "tp_r": 2.0,
+  "expire_h": 96
  }
 ]
