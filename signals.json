@@ -1020,5 +1020,25 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "WIF/USD-15m-SHORT-v2-1797471000",
+  "pair": "WIF/USD",
+  "key": "WIFUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797471000,
+  "entry": 0.1038,
+  "stop": 0.104,
+  "tp1": 0.10350000000000001,
+  "tp2": 0.10340000000000002,
+  "risk_pct": 0.19,
+  "status": "loss",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797471600,
+  "net_r": -1.42
  }
 ]
