@@ -868,10 +868,13 @@
   "tp1": 1.384e-05,
   "tp2": 1.35775e-05,
   "risk_pct": 3.53,
-  "status": "open",
+  "status": "loss",
   "rules": 4,
   "tp_r": 2.0,
-  "expire_h": 240
+  "expire_h": 240,
+  "r": -1.0,
+  "closed": 1797476400,
+  "net_r": -1.02
  },
  {
   "id": "FLOKI/USD-4h-SHORT-v3-1797453197",
@@ -885,10 +888,13 @@
   "tp1": 1.384e-05,
   "tp2": 1.35775e-05,
   "risk_pct": 3.53,
-  "status": "open",
+  "status": "loss",
   "rules": 3,
   "tp_r": 2.0,
-  "expire_h": 168
+  "expire_h": 168,
+  "r": -1.0,
+  "closed": 1797476400,
+  "net_r": -1.02
  },
  {
   "id": "TIA/USD-4h-LONG-v5-1797453241",
@@ -959,10 +965,13 @@
   "tp1": 1.5224999999999999e-05,
   "tp2": 1.5329999999999997e-05,
   "risk_pct": 1.41,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1797475500,
+  "net_r": 1.44
  },
  {
   "id": "DOT/USD-15m-SHORT-v2-1797461100",
@@ -1076,6 +1085,23 @@
   "tp1": 0.9218500000000001,
   "tp2": 0.9198000000000001,
   "risk_pct": 0.44,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "ALGO/USD-15m-SHORT-v2-1797476400",
+  "pair": "ALGO/USD",
+  "key": "ALGOUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797476400,
+  "entry": 0.09523,
+  "stop": 0.09745,
+  "tp1": 0.0919,
+  "tp2": 0.09079,
+  "risk_pct": 2.33,
   "status": "open",
   "rules": 2,
   "tp_r": 1.5,
