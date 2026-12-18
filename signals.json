@@ -2163,5 +2163,39 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "LIGHTER/USD-15m-LONG-v2-1797635700",
+  "pair": "LIGHTER/USD",
+  "key": "LIGHTERUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797635700,
+  "entry": 2.53,
+  "stop": 2.49,
+  "tp1": 2.589999999999999,
+  "tp2": 2.609999999999999,
+  "risk_pct": 1.58,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "ETHFI/USD-15m-LONG-v2-1797636600",
+  "pair": "ETHFI/USD",
+  "key": "ETHFIUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797636600,
+  "entry": 0.3842,
+  "stop": 0.3834,
+  "tp1": 0.38539999999999996,
+  "tp2": 0.3857999999999999,
+  "risk_pct": 0.21,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
