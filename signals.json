@@ -2146,5 +2146,22 @@
   "r": -1.0,
   "closed": 1797630300,
   "net_r": -1.02
+ },
+ {
+  "id": "BCH/USD-15m-SHORT-v2-1797633000",
+  "pair": "BCH/USD",
+  "key": "BCHUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797633000,
+  "entry": 179.4,
+  "stop": 180.62,
+  "tp1": 177.57,
+  "tp2": 176.96,
+  "risk_pct": 0.68,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
