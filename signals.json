@@ -2056,10 +2056,13 @@
   "tp1": 1.4394999999999998,
   "tp2": 1.4299999999999997,
   "risk_pct": 1.29,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797619500,
+  "net_r": -1.06
  },
  {
   "id": "STX/USD-15m-SHORT-v2-1797613200",
