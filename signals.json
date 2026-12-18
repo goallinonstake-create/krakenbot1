@@ -1760,5 +1760,22 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "PENDLE/USD-15m-SHORT-v2-1797554700",
+  "pair": "PENDLE/USD",
+  "key": "PENDLEUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797554700,
+  "entry": 0.887,
+  "stop": 0.906,
+  "tp1": 0.8585,
+  "tp2": 0.849,
+  "risk_pct": 2.14,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
