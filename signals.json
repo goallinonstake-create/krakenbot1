@@ -2043,5 +2043,39 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "ICP/USD-15m-SHORT-v2-1797613200",
+  "pair": "ICP/USD",
+  "key": "ICPUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797613200,
+  "entry": 1.468,
+  "stop": 1.487,
+  "tp1": 1.4394999999999998,
+  "tp2": 1.4299999999999997,
+  "risk_pct": 1.29,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "STX/USD-15m-SHORT-v2-1797613200",
+  "pair": "STX/USD",
+  "key": "STXUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797613200,
+  "entry": 0.1886,
+  "stop": 0.1931,
+  "tp1": 0.18184999999999998,
+  "tp2": 0.17959999999999998,
+  "risk_pct": 2.39,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
