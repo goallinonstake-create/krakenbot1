@@ -1862,10 +1862,13 @@
   "tp1": 0.022399999999999996,
   "tp2": 0.022109999999999998,
   "risk_pct": 2.49,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797610800,
+  "net_r": -1.03
  },
  {
   "id": "LTC/USD-15m-LONG-v2-1797587100",
@@ -1999,10 +2002,13 @@
   "tp1": 0.9154500000000001,
   "tp2": 0.9098,
   "risk_pct": 1.21,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797611100,
+  "net_r": -1.07
  },
  {
   "id": "HBAR/USD-15m-LONG-v2-1797606000",
