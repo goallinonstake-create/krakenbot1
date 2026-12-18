@@ -1722,10 +1722,13 @@
   "tp1": 637.3050000000001,
   "tp2": 627.73,
   "risk_pct": 2.88,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1797584400,
+  "net_r": 1.47
  },
  {
   "id": "FLOKI/USD-15m-LONG-v2-1797552000",
@@ -1796,10 +1799,13 @@
   "tp1": 0.06804,
   "tp2": 0.06886,
   "risk_pct": 2.5,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797584700,
+  "net_r": -1.03
  },
  {
   "id": "APT/USD-15m-LONG-v2-1797572700",
@@ -1813,6 +1819,26 @@
   "tp1": 0.34655,
   "tp2": 0.34750000000000003,
   "risk_pct": 0.55,
+  "status": "loss",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797583500,
+  "net_r": -1.15
+ },
+ {
+  "id": "LINK/USD-15m-LONG-v2-1797584400",
+  "pair": "LINK/USD",
+  "key": "LINKUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797584400,
+  "entry": 7.5599,
+  "stop": 7.54292,
+  "tp1": 7.58537,
+  "tp2": 7.59386,
+  "risk_pct": 0.22,
   "status": "open",
   "rules": 2,
   "tp_r": 1.5,
