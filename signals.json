@@ -1726,5 +1726,39 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "FLOKI/USD-15m-LONG-v2-1797552000",
+  "pair": "FLOKI/USD",
+  "key": "FLOKIUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797552000,
+  "entry": 1.521e-05,
+  "stop": 1.5e-05,
+  "tp1": 1.5524999999999998e-05,
+  "tp2": 1.5629999999999998e-05,
+  "risk_pct": 1.38,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "BONK/USD-15m-LONG-v2-1797552900",
+  "pair": "BONK/USD",
+  "key": "BONKUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797552900,
+  "entry": 1.929e-06,
+  "stop": 1.911e-06,
+  "tp1": 1.9560000000000004e-06,
+  "tp2": 1.9650000000000002e-06,
+  "risk_pct": 0.93,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
