@@ -2022,10 +2022,13 @@
   "tp1": 0.047935000000000005,
   "tp2": 0.04832,
   "risk_pct": 1.65,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1797630600,
+  "net_r": 1.45
  },
  {
   "id": "ADA/USD-15m-LONG-v2-1797606900",
@@ -2039,10 +2042,13 @@
   "tp1": 0.13064849999999997,
   "tp2": 0.13180299999999998,
   "risk_pct": 1.82,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1797630600,
+  "net_r": 1.46
  },
  {
   "id": "ICP/USD-15m-SHORT-v2-1797613200",
@@ -2096,10 +2102,13 @@
   "tp1": 0.11557500000000001,
   "tp2": 0.11510100000000002,
   "risk_pct": 0.81,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797630900,
+  "net_r": -1.1
  },
  {
   "id": "XPL/USD-15m-SHORT-v2-1797622200",
@@ -2130,9 +2139,12 @@
   "tp1": 0.27185,
   "tp2": 0.2660375,
   "risk_pct": 3.94,
-  "status": "open",
+  "status": "loss",
   "rules": 4,
   "tp_r": 2.0,
-  "expire_h": 240
+  "expire_h": 240,
+  "r": -1.0,
+  "closed": 1797630300,
+  "net_r": -1.02
  }
 ]
