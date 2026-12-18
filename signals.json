@@ -1899,10 +1899,13 @@
   "tp1": 0.024294999999999997,
   "tp2": 0.024409999999999994,
   "risk_pct": 0.96,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797603300,
+  "net_r": -1.08
  },
  {
   "id": "BCH/USD-15m-SHORT-v2-1797591600",
@@ -1936,10 +1939,13 @@
   "tp1": 0.34804999999999997,
   "tp2": 0.34939999999999993,
   "risk_pct": 0.78,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1797604800,
+  "net_r": 1.4
  },
  {
   "id": "NEAR/USD-15m-SHORT-v2-1797601500",
@@ -1953,6 +1959,26 @@
   "tp1": 2.19275,
   "tp2": 2.1775,
   "risk_pct": 1.36,
+  "status": "loss",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797604800,
+  "net_r": -1.06
+ },
+ {
+  "id": "AAVE/USD-15m-LONG-v2-1797604200",
+  "pair": "AAVE/USD",
+  "key": "AAVEUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797604200,
+  "entry": 91.97,
+  "stop": 90.89,
+  "tp1": 93.59,
+  "tp2": 94.13,
+  "risk_pct": 1.17,
   "status": "open",
   "rules": 2,
   "tp_r": 1.5,
