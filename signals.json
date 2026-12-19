@@ -2423,5 +2423,39 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "ETHFI/USD-15m-LONG-v2-1797709500",
+  "pair": "ETHFI/USD",
+  "key": "ETHFIUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797709500,
+  "entry": 0.3843,
+  "stop": 0.3806,
+  "tp1": 0.3898499999999999,
+  "tp2": 0.39169999999999994,
+  "risk_pct": 0.96,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "NEAR/USD-15m-SHORT-v2-1797711300",
+  "pair": "NEAR/USD",
+  "key": "NEARUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797711300,
+  "entry": 2.3783,
+  "stop": 2.3925,
+  "tp1": 2.3569999999999993,
+  "tp2": 2.3498999999999994,
+  "risk_pct": 0.6,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
