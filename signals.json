@@ -2323,5 +2323,39 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "ASTER/USD-15m-LONG-v2-1797697800",
+  "pair": "ASTER/USD",
+  "key": "ASTERUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797697800,
+  "entry": 0.41108,
+  "stop": 0.40637,
+  "tp1": 0.418145,
+  "tp2": 0.4205,
+  "risk_pct": 1.15,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "BNB/USD-15m-LONG-v2-1797697800",
+  "pair": "BNB/USD",
+  "key": "BNBUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797697800,
+  "entry": 455.38,
+  "stop": 454.74,
+  "tp1": 456.34,
+  "tp2": 456.65999999999997,
+  "risk_pct": 0.14,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
