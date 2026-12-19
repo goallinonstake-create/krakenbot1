@@ -2306,5 +2306,22 @@
   "rules": 3,
   "tp_r": 2.0,
   "expire_h": 168
+ },
+ {
+  "id": "ZEC/USD-15m-SHORT-v2-1797677100",
+  "pair": "ZEC/USD",
+  "key": "XZECZUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797677100,
+  "entry": 675.64,
+  "stop": 688.27,
+  "tp1": 656.6949999999999,
+  "tp2": 650.38,
+  "risk_pct": 1.87,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
