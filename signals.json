@@ -2289,5 +2289,22 @@
   "r": 1.5,
   "closed": 1797643500,
   "net_r": 1.33
+ },
+ {
+  "id": "ETC/USD-4h-SHORT-v3-1797653919",
+  "pair": "ETC/USD",
+  "key": "XETCZUSD",
+  "tf": "4h",
+  "side": "SHORT",
+  "time": 1797653919,
+  "entry": 5.079,
+  "stop": 5.2255714285714285,
+  "tp1": 4.785857142857142,
+  "tp2": 4.712571428571428,
+  "risk_pct": 2.89,
+  "status": "open",
+  "rules": 3,
+  "tp_r": 2.0,
+  "expire_h": 168
  }
 ]
