@@ -2759,10 +2759,13 @@
   "tp1": 0.4737499999999999,
   "tp2": 0.4786999999999999,
   "risk_pct": 2.16,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797801000,
+  "net_r": -1.04
  },
  {
   "id": "NEAR/USD-15m-SHORT-v2-1797777000",
