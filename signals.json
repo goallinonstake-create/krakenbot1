@@ -2876,10 +2876,13 @@
   "tp1": 0.281167,
   "tp2": 0.281505,
   "risk_pct": 0.24,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797808500,
+  "net_r": -1.33
  },
  {
   "id": "LDO/USD-1h-LONG-v4-1797807747",
@@ -2914,5 +2917,22 @@
   "rules": 3,
   "tp_r": 2.0,
   "expire_h": 96
+ },
+ {
+  "id": "RENDER/USD-15m-LONG-v2-1797809400",
+  "pair": "RENDER/USD",
+  "key": "RENDERUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797809400,
+  "entry": 1.055,
+  "stop": 1.033,
+  "tp1": 1.088,
+  "tp2": 1.099,
+  "risk_pct": 2.09,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
