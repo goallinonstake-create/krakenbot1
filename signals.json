@@ -2583,5 +2583,42 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "POL/USD-15m-SHORT-v2-1797755400",
+  "pair": "POL/USD",
+  "key": "POLUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797755400,
+  "entry": 0.05951,
+  "stop": 0.0596,
+  "tp1": 0.059375,
+  "tp2": 0.05933,
+  "risk_pct": 0.15,
+  "status": "win",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1797756300,
+  "net_r": 0.97
+ },
+ {
+  "id": "ZEC/USD-15m-SHORT-v2-1797756300",
+  "pair": "ZEC/USD",
+  "key": "XZECZUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797756300,
+  "entry": 671.3,
+  "stop": 674.45,
+  "tp1": 666.5749999999998,
+  "tp2": 664.9999999999998,
+  "risk_pct": 0.47,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
