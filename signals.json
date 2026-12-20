@@ -2422,10 +2422,13 @@
   "tp1": 6.2415,
   "tp2": 6.283,
   "risk_pct": 1.36,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797733800,
+  "net_r": -1.06
  },
  {
   "id": "ETHFI/USD-15m-LONG-v2-1797709500",
@@ -2486,5 +2489,39 @@
   "r": -1.0,
   "closed": 1797733200,
   "net_r": -1.06
+ },
+ {
+  "id": "ALGO/USD-15m-LONG-v2-1797736500",
+  "pair": "ALGO/USD",
+  "key": "ALGOUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797736500,
+  "entry": 0.1049,
+  "stop": 0.1028,
+  "tp1": 0.10804999999999998,
+  "tp2": 0.10909999999999997,
+  "risk_pct": 2.0,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "LDO/USD-15m-LONG-v2-1797736500",
+  "pair": "LDO/USD",
+  "key": "LDOUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797736500,
+  "entry": 0.2251,
+  "stop": 0.2238,
+  "tp1": 0.22704999999999997,
+  "tp2": 0.22769999999999999,
+  "risk_pct": 0.58,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
