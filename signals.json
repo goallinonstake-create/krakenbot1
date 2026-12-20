@@ -2663,5 +2663,42 @@
   "r": 1.5,
   "closed": 1797761700,
   "net_r": 1.36
+ },
+ {
+  "id": "ONDO/USD-15m-LONG-v2-1797763500",
+  "pair": "ONDO/USD",
+  "key": "ONDOUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797763500,
+  "entry": 0.2183,
+  "stop": 0.21775,
+  "tp1": 0.219125,
+  "tp2": 0.21939999999999998,
+  "risk_pct": 0.25,
+  "status": "loss",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797764100,
+  "net_r": -1.32
+ },
+ {
+  "id": "PNUT/USD-15m-SHORT-v2-1797765300",
+  "pair": "PNUT/USD",
+  "key": "PNUTUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797765300,
+  "entry": 0.01165,
+  "stop": 0.01388,
+  "tp1": 0.008305000000000002,
+  "tp2": 0.007190000000000002,
+  "risk_pct": 19.14,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
