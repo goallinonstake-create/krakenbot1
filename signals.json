@@ -2700,5 +2700,22 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "LTC/USD-15m-LONG-v2-1797767100",
+  "pair": "LTC/USD",
+  "key": "XLTCZUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797767100,
+  "entry": 42.92,
+  "stop": 42.5,
+  "tp1": 43.550000000000004,
+  "tp2": 43.760000000000005,
+  "risk_pct": 0.98,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
