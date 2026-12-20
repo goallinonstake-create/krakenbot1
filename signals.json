@@ -2562,10 +2562,13 @@
   "tp1": 0.4637,
   "tp2": 0.46640000000000004,
   "risk_pct": 1.19,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1797773100,
+  "net_r": 1.43
  },
  {
   "id": "FLOKI/USD-15m-LONG-v2-1797753600",
@@ -2619,10 +2622,13 @@
   "tp1": 666.5749999999998,
   "tp2": 664.9999999999998,
   "risk_pct": 0.47,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797771900,
+  "net_r": -1.17
  },
  {
   "id": "ADA/USD-15m-LONG-v2-1797759900",
@@ -2713,10 +2719,13 @@
   "tp1": 43.550000000000004,
   "tp2": 43.760000000000005,
   "risk_pct": 0.98,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1797773400,
+  "net_r": 1.42
  },
  {
   "id": "S/USD-1h-LONG-v4-1797771772",
