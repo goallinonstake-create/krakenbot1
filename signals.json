@@ -2526,5 +2526,22 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "FARTCOIN/USD-15m-LONG-v2-1797742800",
+  "pair": "FARTCOIN/USD",
+  "key": "FARTCOINUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797742800,
+  "entry": 0.06789,
+  "stop": 0.06715,
+  "tp1": 0.069,
+  "tp2": 0.06937000000000001,
+  "risk_pct": 1.09,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
