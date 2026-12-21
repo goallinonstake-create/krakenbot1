@@ -3253,9 +3253,12 @@
   "tp1": 4.769500000000001,
   "tp2": 4.746,
   "risk_pct": 0.97,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797879300,
+  "net_r": -1.08
  }
 ]
