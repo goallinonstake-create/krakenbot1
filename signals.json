@@ -3303,5 +3303,39 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "AAVE/USD-15m-SHORT-v2-1797890400",
+  "pair": "AAVE/USD",
+  "key": "AAVEUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797890400,
+  "entry": 91.11,
+  "stop": 91.59,
+  "tp1": 90.38999999999999,
+  "tp2": 90.14999999999999,
+  "risk_pct": 0.53,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "STX/USD-15m-SHORT-v2-1797890400",
+  "pair": "STX/USD",
+  "key": "STXUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797890400,
+  "entry": 0.1836,
+  "stop": 0.1848,
+  "tp1": 0.18180000000000004,
+  "tp2": 0.18120000000000006,
+  "risk_pct": 0.65,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
