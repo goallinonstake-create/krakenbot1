@@ -2896,10 +2896,13 @@
   "tp1": 0.22074285714285713,
   "tp2": 0.22247857142857141,
   "risk_pct": 1.62,
-  "status": "open",
+  "status": "loss",
   "rules": 4,
   "tp_r": 2.0,
-  "expire_h": 96
+  "expire_h": 96,
+  "r": -1.0,
+  "closed": 1797842700,
+  "net_r": -1.05
  },
  {
   "id": "LDO/USD-1h-LONG-v3-1797807747",
@@ -2913,10 +2916,13 @@
   "tp1": 0.22074285714285713,
   "tp2": 0.22247857142857141,
   "risk_pct": 1.62,
-  "status": "open",
+  "status": "loss",
   "rules": 3,
   "tp_r": 2.0,
-  "expire_h": 96
+  "expire_h": 96,
+  "r": -1.0,
+  "closed": 1797842700,
+  "net_r": -1.05
  },
  {
   "id": "RENDER/USD-15m-LONG-v2-1797809400",
@@ -2930,10 +2936,13 @@
   "tp1": 1.088,
   "tp2": 1.099,
   "risk_pct": 2.09,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797843300,
+  "net_r": -1.04
  },
  {
   "id": "HYPE/USD-15m-LONG-v2-1797811200",
@@ -2947,9 +2956,49 @@
   "tp1": 68.935,
   "tp2": 69.52000000000001,
   "risk_pct": 1.74,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797841200,
+  "net_r": -1.05
+ },
+ {
+  "id": "APT/USD-15m-LONG-v2-1797842700",
+  "pair": "APT/USD",
+  "key": "APTUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797842700,
+  "entry": 0.3558,
+  "stop": 0.3531,
+  "tp1": 0.35985,
+  "tp2": 0.36119999999999997,
+  "risk_pct": 0.76,
+  "status": "loss",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797843300,
+  "net_r": -1.11
+ },
+ {
+  "id": "LTC/USD-1h-LONG-v4-1797843750",
+  "pair": "LTC/USD",
+  "key": "XLTCZUSD",
+  "tf": "1h",
+  "side": "LONG",
+  "time": 1797843750,
+  "entry": 41.65,
+  "stop": 40.959999999999994,
+  "tp1": 43.03,
+  "tp2": 43.375,
+  "risk_pct": 1.66,
+  "status": "open",
+  "rules": 4,
+  "tp_r": 2.0,
+  "expire_h": 96
  }
 ]
