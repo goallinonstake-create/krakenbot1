@@ -2305,10 +2305,13 @@
   "tp1": 4.785857142857142,
   "tp2": 4.712571428571428,
   "risk_pct": 2.89,
-  "status": "open",
+  "status": "win",
   "rules": 3,
   "tp_r": 2.0,
-  "expire_h": 168
+  "expire_h": 168,
+  "r": 2.0,
+  "closed": 1797861600,
+  "net_r": 1.97
  },
  {
   "id": "ZEC/USD-15m-SHORT-v2-1797677100",
@@ -3136,10 +3139,13 @@
   "tp1": 7.792395000000001,
   "tp2": 7.8145500000000006,
   "risk_pct": 0.57,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797860700,
+  "net_r": -1.14
  },
  {
   "id": "ATOM/USD-15m-SHORT-v2-1797854400",
@@ -3170,6 +3176,26 @@
   "tp1": 66.555,
   "tp2": 66.72,
   "risk_pct": 0.5,
+  "status": "loss",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797859500,
+  "net_r": -1.16
+ },
+ {
+  "id": "LTC/USD-15m-LONG-v2-1797861600",
+  "pair": "LTC/USD",
+  "key": "XLTCZUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797861600,
+  "entry": 41.83,
+  "stop": 41.26,
+  "tp1": 42.685,
+  "tp2": 42.97,
+  "risk_pct": 1.36,
   "status": "open",
   "rules": 2,
   "tp_r": 1.5,
