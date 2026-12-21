@@ -2934,5 +2934,22 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "HYPE/USD-15m-LONG-v2-1797811200",
+  "pair": "HYPE/USD",
+  "key": "HYPEUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797811200,
+  "entry": 67.18,
+  "stop": 66.01,
+  "tp1": 68.935,
+  "tp2": 69.52000000000001,
+  "risk_pct": 1.74,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
