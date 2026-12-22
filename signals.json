@@ -3376,10 +3376,13 @@
   "tp1": 0.06186999999999999,
   "tp2": 0.061359999999999984,
   "risk_pct": 1.61,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797912900,
+  "net_r": -1.05
  },
  {
   "id": "VIRTUAL/USD-15m-LONG-v2-1797895800",
@@ -3437,5 +3440,22 @@
   "rules": 5,
   "tp_r": 1.5,
   "expire_h": 240
+ },
+ {
+  "id": "BONK/USD-15m-SHORT-v2-1797915600",
+  "pair": "BONK/USD",
+  "key": "BONKUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797915600,
+  "entry": 1.903e-06,
+  "stop": 1.918e-06,
+  "tp1": 1.8805e-06,
+  "tp2": 1.873e-06,
+  "risk_pct": 0.79,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
