@@ -3596,10 +3596,13 @@
   "tp1": 89.41999999999999,
   "tp2": 88.82,
   "risk_pct": 1.32,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1797955800,
+  "net_r": 1.44
  },
  {
   "id": "LINK/USD-15m-LONG-v2-1797944400",
@@ -3674,5 +3677,22 @@
   "rules": 5,
   "tp_r": 1.5,
   "expire_h": 240
+ },
+ {
+  "id": "BNB/USD-15m-SHORT-v2-1797957900",
+  "pair": "BNB/USD",
+  "key": "BNBUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797957900,
+  "entry": 441.86,
+  "stop": 444.96,
+  "tp1": 437.21000000000004,
+  "tp2": 435.6600000000001,
+  "risk_pct": 0.7,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
