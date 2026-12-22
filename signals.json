@@ -3559,10 +3559,13 @@
   "tp1": 4.018499999999999e-06,
   "tp2": 4.052999999999999e-06,
   "risk_pct": 1.76,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1797971400,
+  "net_r": 1.45
  },
  {
   "id": "LIGHTER/USD-15m-SHORT-v2-1797939900",
