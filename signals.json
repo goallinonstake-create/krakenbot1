@@ -3005,10 +3005,13 @@
   "tp1": 43.03,
   "tp2": 43.375,
   "risk_pct": 1.66,
-  "status": "open",
+  "status": "loss",
   "rules": 4,
   "tp_r": 2.0,
-  "expire_h": 96
+  "expire_h": 96,
+  "r": -1.0,
+  "closed": 1797922800,
+  "net_r": -1.05
  },
  {
   "id": "FIL/USD-15m-LONG-v2-1797846300",
