@@ -3482,10 +3482,13 @@
   "tp1": 171.20000000000002,
   "tp2": 168.57000000000002,
   "risk_pct": 2.94,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797974400,
+  "net_r": -1.03
  },
  {
   "id": "KAITO/USD-15m-SHORT-v2-1797919200",
