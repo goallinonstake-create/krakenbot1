@@ -3520,5 +3520,22 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "ENA/USD-15m-LONG-v2-1797926400",
+  "pair": "ENA/USD",
+  "key": "ENAUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1797926400,
+  "entry": 0.1188,
+  "stop": 0.1171,
+  "tp1": 0.12135000000000001,
+  "tp2": 0.12220000000000002,
+  "risk_pct": 1.43,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
