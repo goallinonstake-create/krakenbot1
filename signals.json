@@ -3656,10 +3656,13 @@
   "tp1": 166.60099999999997,
   "tp2": 167.48949999999996,
   "risk_pct": 1.08,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1797960000,
+  "net_r": -1.07
  },
  {
   "id": "ATOM/USD-4h-LONG-v5-1797955402",
