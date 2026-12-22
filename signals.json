@@ -3706,5 +3706,42 @@
   "r": -1.0,
   "closed": 1797969000,
   "net_r": -1.11
+ },
+ {
+  "id": "KAITO/USD-1h-SHORT-v3-1797977423",
+  "pair": "KAITO/USD",
+  "key": "KAITOUSD",
+  "tf": "1h",
+  "side": "SHORT",
+  "time": 1797977423,
+  "entry": 0.1085,
+  "stop": 0.10960357142857143,
+  "tp1": 0.10629285714285715,
+  "tp2": 0.10574107142857142,
+  "risk_pct": 1.02,
+  "status": "loss",
+  "rules": 3,
+  "tp_r": 2.0,
+  "expire_h": 96,
+  "r": -1.0,
+  "closed": 1797977700,
+  "net_r": -1.08
+ },
+ {
+  "id": "XLM/USD-1h-SHORT-v4-1797977462",
+  "pair": "XLM/USD",
+  "key": "XXLMZUSD",
+  "tf": "1h",
+  "side": "SHORT",
+  "time": 1797977462,
+  "entry": 0.116711,
+  "stop": 0.11845967857142857,
+  "tp1": 0.11321364285714285,
+  "tp2": 0.11233930357142857,
+  "risk_pct": 1.5,
+  "status": "open",
+  "rules": 4,
+  "tp_r": 2.0,
+  "expire_h": 96
  }
 ]
