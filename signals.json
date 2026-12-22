@@ -3743,5 +3743,22 @@
   "rules": 4,
   "tp_r": 2.0,
   "expire_h": 96
+ },
+ {
+  "id": "XPL/USD-1h-SHORT-v3-1797980614",
+  "pair": "XPL/USD",
+  "key": "XPLUSD",
+  "tf": "1h",
+  "side": "SHORT",
+  "time": 1797980614,
+  "entry": 0.02431,
+  "stop": 0.025001071428571428,
+  "tp1": 0.022927857142857142,
+  "tp2": 0.022582321428571427,
+  "risk_pct": 2.84,
+  "status": "open",
+  "rules": 3,
+  "tp_r": 2.0,
+  "expire_h": 96
  }
 ]
