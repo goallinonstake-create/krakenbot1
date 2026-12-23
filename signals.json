@@ -3837,5 +3837,22 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "ATOM/USD-15m-LONG-v2-1798033500",
+  "pair": "ATOM/USD",
+  "key": "ATOMUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798033500,
+  "entry": 0.9556,
+  "stop": 0.9519,
+  "tp1": 0.9611500000000001,
+  "tp2": 0.9630000000000001,
+  "risk_pct": 0.39,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
