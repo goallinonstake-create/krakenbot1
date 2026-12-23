@@ -3800,5 +3800,39 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "ASTER/USD-15m-LONG-v2-1798015500",
+  "pair": "ASTER/USD",
+  "key": "ASTERUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798015500,
+  "entry": 0.39883,
+  "stop": 0.39621,
+  "tp1": 0.40276,
+  "tp2": 0.40407000000000004,
+  "risk_pct": 0.66,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "BCH/USD-15m-LONG-v2-1798015500",
+  "pair": "BCH/USD",
+  "key": "BCHUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798015500,
+  "entry": 181.44,
+  "stop": 179.89,
+  "tp1": 183.76500000000001,
+  "tp2": 184.54000000000002,
+  "risk_pct": 0.85,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
