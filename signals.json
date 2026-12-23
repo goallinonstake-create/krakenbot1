@@ -3779,10 +3779,13 @@
   "tp1": 0.19419999999999998,
   "tp2": 0.1913,
   "risk_pct": 2.86,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798056600,
+  "net_r": -1.03
  },
  {
   "id": "RENDER/USD-15m-SHORT-v2-1797983100",
