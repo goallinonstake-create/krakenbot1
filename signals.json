@@ -3760,5 +3760,39 @@
   "rules": 3,
   "tp_r": 2.0,
   "expire_h": 96
+ },
+ {
+  "id": "LDO/USD-15m-SHORT-v2-1797983100",
+  "pair": "LDO/USD",
+  "key": "LDOUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797983100,
+  "entry": 0.2029,
+  "stop": 0.2087,
+  "tp1": 0.19419999999999998,
+  "tp2": 0.1913,
+  "risk_pct": 2.86,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "RENDER/USD-15m-SHORT-v2-1797983100",
+  "pair": "RENDER/USD",
+  "key": "RENDERUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1797983100,
+  "entry": 1.03,
+  "stop": 1.073,
+  "tp1": 0.9655000000000001,
+  "tp2": 0.9440000000000002,
+  "risk_pct": 4.17,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
