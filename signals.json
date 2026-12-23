@@ -3682,10 +3682,13 @@
   "tp1": 0.9722082142857142,
   "tp2": 0.9900442857142856,
   "risk_pct": 3.88,
-  "status": "open",
+  "status": "win",
   "rules": 5,
   "tp_r": 1.5,
-  "expire_h": 240
+  "expire_h": 240,
+  "r": 1.5,
+  "closed": 1798000200,
+  "net_r": 1.48
  },
  {
   "id": "BNB/USD-15m-SHORT-v2-1797957900",
