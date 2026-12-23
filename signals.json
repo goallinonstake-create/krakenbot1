@@ -3860,5 +3860,39 @@
   "r": -1.0,
   "closed": 1798035600,
   "net_r": -1.21
+ },
+ {
+  "id": "ENA/USD-15m-LONG-v2-1798039800",
+  "pair": "ENA/USD",
+  "key": "ENAUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798039800,
+  "entry": 0.1207,
+  "stop": 0.1185,
+  "tp1": 0.12400000000000001,
+  "tp2": 0.12510000000000002,
+  "risk_pct": 1.82,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "WLD/USD-15m-LONG-v2-1798039800",
+  "pair": "WLD/USD",
+  "key": "WLDUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798039800,
+  "entry": 0.2466,
+  "stop": 0.2409,
+  "tp1": 0.25515000000000004,
+  "tp2": 0.258,
+  "risk_pct": 2.31,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
