@@ -3739,10 +3739,13 @@
   "tp1": 0.11321364285714285,
   "tp2": 0.11233930357142857,
   "risk_pct": 1.5,
-  "status": "open",
+  "status": "win",
   "rules": 4,
   "tp_r": 2.0,
-  "expire_h": 96
+  "expire_h": 96,
+  "r": 2.0,
+  "closed": 1797991200,
+  "net_r": 1.95
  },
  {
   "id": "XPL/USD-1h-SHORT-v3-1797980614",
