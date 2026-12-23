@@ -3813,10 +3813,13 @@
   "tp1": 0.40276,
   "tp2": 0.40407000000000004,
   "risk_pct": 0.66,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1798027200,
+  "net_r": 1.38
  },
  {
   "id": "BCH/USD-15m-LONG-v2-1798015500",
