@@ -4295,5 +4295,42 @@
   "r": -1.0,
   "closed": 1798141800,
   "net_r": -1.14
+ },
+ {
+  "id": "JTO/USD-15m-LONG-v2-1798144200",
+  "pair": "JTO/USD",
+  "key": "JTOUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798144200,
+  "entry": 0.16134,
+  "stop": 0.15941,
+  "tp1": 0.16423500000000002,
+  "tp2": 0.16520000000000004,
+  "risk_pct": 1.2,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "XPL/USD-15m-LONG-v2-1798144200",
+  "pair": "XPL/USD",
+  "key": "XPLUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798144200,
+  "entry": 0.02527,
+  "stop": 0.02511,
+  "tp1": 0.02551,
+  "tp2": 0.02559,
+  "risk_pct": 0.63,
+  "status": "win",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1798145400,
+  "net_r": 1.37
  }
 ]
