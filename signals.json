@@ -3448,10 +3448,13 @@
   "tp1": 0.1681009642857143,
   "tp2": 0.17387128571428576,
   "risk_pct": 7.65,
-  "status": "open",
+  "status": "win",
   "rules": 5,
   "tp_r": 1.5,
-  "expire_h": 240
+  "expire_h": 240,
+  "r": 1.5,
+  "closed": 1798124400,
+  "net_r": 1.49
  },
  {
   "id": "BONK/USD-15m-SHORT-v2-1797915600",
@@ -3805,10 +3808,13 @@
   "tp1": 0.9655000000000001,
   "tp2": 0.9440000000000002,
   "risk_pct": 4.17,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798124700,
+  "net_r": -1.02
  },
  {
   "id": "ASTER/USD-15m-LONG-v2-1798015500",
@@ -4209,5 +4215,39 @@
   "r": 1.5,
   "closed": 1798123800,
   "net_r": 1.38
+ },
+ {
+  "id": "ETHFI/USD-15m-SHORT-v2-1798126200",
+  "pair": "ETHFI/USD",
+  "key": "ETHFIUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1798126200,
+  "entry": 0.3593,
+  "stop": 0.3661,
+  "tp1": 0.3491000000000001,
+  "tp2": 0.34570000000000006,
+  "risk_pct": 1.89,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "ONDO/USD-15m-SHORT-v2-1798127100",
+  "pair": "ONDO/USD",
+  "key": "ONDOUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1798127100,
+  "entry": 0.16644,
+  "stop": 0.16939,
+  "tp1": 0.162015,
+  "tp2": 0.16054,
+  "risk_pct": 1.77,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
