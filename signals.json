@@ -4163,5 +4163,22 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "BONK/USD-15m-LONG-v2-1798115400",
+  "pair": "BONK/USD",
+  "key": "BONKUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798115400,
+  "entry": 1.955e-06,
+  "stop": 1.943e-06,
+  "tp1": 1.973e-06,
+  "tp2": 1.979e-06,
+  "risk_pct": 0.61,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
