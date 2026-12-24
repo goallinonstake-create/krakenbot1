@@ -1134,10 +1134,13 @@
   "tp1": 0.05826928571428572,
   "tp2": 0.05606910714285715,
   "risk_pct": 6.56,
-  "status": "open",
+  "status": "expired",
   "rules": 3,
   "tp_r": 2.0,
-  "expire_h": 168
+  "expire_h": 168,
+  "r": 0.26,
+  "closed": 1798087500,
+  "net_r": 0.25
  },
  {
   "id": "HBAR/USD-15m-SHORT-v2-1797483600",
