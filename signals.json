@@ -4142,10 +4142,13 @@
   "tp1": 4.0009999999999995e-06,
   "tp2": 4.024e-06,
   "risk_pct": 1.17,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798122300,
+  "net_r": -1.07
  },
  {
   "id": "STX/USD-15m-SHORT-v2-1798110000",
@@ -4159,10 +4162,13 @@
   "tp1": 0.1811,
   "tp2": 0.17980000000000002,
   "risk_pct": 1.41,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798124400,
+  "net_r": -1.06
  },
  {
   "id": "BONK/USD-15m-LONG-v2-1798115400",
@@ -4176,9 +4182,32 @@
   "tp1": 1.973e-06,
   "tp2": 1.979e-06,
   "risk_pct": 0.61,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1798124100,
+  "net_r": 1.37
+ },
+ {
+  "id": "XBT/USD-15m-LONG-v2-1798123500",
+  "pair": "XBT/USD",
+  "key": "XXBTZUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798123500,
+  "entry": 48425.2,
+  "stop": 48114.8,
+  "tp1": 48890.79999999999,
+  "tp2": 49045.999999999985,
+  "risk_pct": 0.64,
+  "status": "win",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1798123800,
+  "net_r": 1.38
  }
 ]
