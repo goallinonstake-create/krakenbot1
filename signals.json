@@ -4268,9 +4268,32 @@
   "tp1": 0.008934999999999998,
   "tp2": 0.008969999999999997,
   "risk_pct": 0.79,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798139400,
+  "net_r": -1.1
+ },
+ {
+  "id": "LIGHTER/USD-15m-LONG-v2-1798140600",
+  "pair": "LIGHTER/USD",
+  "key": "LIGHTERUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798140600,
+  "entry": 2.436,
+  "stop": 2.422,
+  "tp1": 2.457,
+  "tp2": 2.4639999999999995,
+  "risk_pct": 0.57,
+  "status": "loss",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798141800,
+  "net_r": -1.14
  }
 ]
