@@ -4446,5 +4446,22 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "ICP/USD-15m-SHORT-v2-1798166700",
+  "pair": "ICP/USD",
+  "key": "ICPUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1798166700,
+  "entry": 1.457,
+  "stop": 1.465,
+  "tp1": 1.445,
+  "tp2": 1.441,
+  "risk_pct": 0.55,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
