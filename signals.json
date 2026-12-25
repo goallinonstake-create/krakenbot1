@@ -4389,5 +4389,22 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "XDG/USD-4h-LONG-v5-1798156999",
+  "pair": "XDG/USD",
+  "key": "XDGUSD",
+  "tf": "4h",
+  "side": "LONG",
+  "time": 1798156999,
+  "entry": 0.0500837,
+  "stop": 0.04493740357142857,
+  "tp1": 0.05780314464285714,
+  "tp2": 0.06037629285714286,
+  "risk_pct": 10.28,
+  "status": "open",
+  "rules": 5,
+  "tp_r": 1.5,
+  "expire_h": 240
  }
 ]
