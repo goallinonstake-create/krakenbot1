@@ -4385,10 +4385,13 @@
   "tp1": 0.05659,
   "tp2": 0.05642,
   "risk_pct": 0.6,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798161000,
+  "net_r": -1.13
  },
  {
   "id": "XDG/USD-4h-LONG-v5-1798156999",
@@ -4406,5 +4409,22 @@
   "rules": 5,
   "tp_r": 1.5,
   "expire_h": 240
+ },
+ {
+  "id": "STX/USD-15m-SHORT-v2-1798159500",
+  "pair": "STX/USD",
+  "key": "STXUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1798159500,
+  "entry": 0.184,
+  "stop": 0.1848,
+  "tp1": 0.18280000000000002,
+  "tp2": 0.1824,
+  "risk_pct": 0.43,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
