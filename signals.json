@@ -4368,10 +4368,13 @@
   "tp1": 468.34000000000003,
   "tp2": 470.77000000000004,
   "risk_pct": 1.05,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1798179900,
+  "net_r": 1.42
  },
  {
   "id": "POL/USD-15m-SHORT-v2-1798153200",
@@ -4466,5 +4469,22 @@
   "r": 1.5,
   "closed": 1798168200,
   "net_r": 1.35
+ },
+ {
+  "id": "NEAR/USD-15m-SHORT-v2-1798181100",
+  "pair": "NEAR/USD",
+  "key": "NEARUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1798181100,
+  "entry": 2.2547,
+  "stop": 2.2838,
+  "tp1": 2.2110500000000006,
+  "tp2": 2.196500000000001,
+  "risk_pct": 1.29,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
