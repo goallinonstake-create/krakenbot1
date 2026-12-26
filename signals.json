@@ -4902,10 +4902,13 @@
   "tp1": 0.5564,
   "tp2": 0.5553,
   "risk_pct": 0.39,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798248300,
+  "net_r": -1.21
  },
  {
   "id": "HBAR/USD-15m-LONG-v2-1798246800",
