@@ -4985,10 +4985,13 @@
   "tp1": 0.05579500000000001,
   "tp2": 0.05546000000000001,
   "risk_pct": 1.18,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1798320600,
+  "net_r": 1.43
  },
  {
   "id": "LDO/USD-15m-LONG-v2-1798260300",
@@ -5066,5 +5069,22 @@
   "r": -1.0,
   "closed": 1798320000,
   "net_r": -1.36
+ },
+ {
+  "id": "PENDLE/USD-15m-LONG-v2-1798322400",
+  "pair": "PENDLE/USD",
+  "key": "PENDLEUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798322400,
+  "entry": 0.951,
+  "stop": 0.946,
+  "tp1": 0.9584999999999999,
+  "tp2": 0.961,
+  "risk_pct": 0.53,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
