@@ -4986,5 +4986,39 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "LDO/USD-15m-LONG-v2-1798260300",
+  "pair": "LDO/USD",
+  "key": "LDOUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798260300,
+  "entry": 0.2185,
+  "stop": 0.2164,
+  "tp1": 0.22164999999999999,
+  "tp2": 0.22269999999999998,
+  "risk_pct": 0.96,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "MON/USD-15m-LONG-v2-1798260300",
+  "pair": "MON/USD",
+  "key": "MONUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798260300,
+  "entry": 0.00887,
+  "stop": 0.00876,
+  "tp1": 0.009034999999999998,
+  "tp2": 0.009089999999999997,
+  "risk_pct": 1.24,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
