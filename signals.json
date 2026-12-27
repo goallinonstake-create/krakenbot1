@@ -5538,5 +5538,39 @@
   "r": -1.0,
   "closed": 1798406400,
   "net_r": -1.22
+ },
+ {
+  "id": "ADA/USD-15m-SHORT-v2-1798407000",
+  "pair": "ADA/USD",
+  "key": "ADAUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1798407000,
+  "entry": 0.125176,
+  "stop": 0.12676,
+  "tp1": 0.1228,
+  "tp2": 0.122008,
+  "risk_pct": 1.27,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "AAVE/USD-15m-LONG-v2-1798407900",
+  "pair": "AAVE/USD",
+  "key": "AAVEUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798407900,
+  "entry": 95.14,
+  "stop": 94.8,
+  "tp1": 95.65,
+  "tp2": 95.82000000000001,
+  "risk_pct": 0.36,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
