@@ -5374,10 +5374,13 @@
   "tp1": 188.78499999999997,
   "tp2": 189.73999999999998,
   "risk_pct": 1.03,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1798392600,
+  "net_r": 1.42
  },
  {
   "id": "CRV/USD-15m-LONG-v2-1798382700",
@@ -5408,10 +5411,13 @@
   "tp1": 0.5308500000000002,
   "tp2": 0.5285000000000002,
   "risk_pct": 0.87,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798394100,
+  "net_r": -1.09
  },
  {
   "id": "POPCAT/USD-15m-SHORT-v2-1798383600",
@@ -5425,6 +5431,23 @@
   "tp1": 0.023030000000000002,
   "tp2": 0.022940000000000002,
   "risk_pct": 0.77,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "HBAR/USD-15m-LONG-v2-1798394400",
+  "pair": "HBAR/USD",
+  "key": "HBARUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798394400,
+  "entry": 0.04743,
+  "stop": 0.04702,
+  "tp1": 0.048045000000000004,
+  "tp2": 0.04825,
+  "risk_pct": 0.86,
   "status": "open",
   "rules": 2,
   "tp_r": 1.5,
