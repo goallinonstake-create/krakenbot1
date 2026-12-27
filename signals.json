@@ -5394,10 +5394,13 @@
   "tp1": 0.14192000000000005,
   "tp2": 0.14333000000000004,
   "risk_pct": 2.05,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798405500,
+  "net_r": -1.04
  },
  {
   "id": "DOT/USD-15m-SHORT-v2-1798383600",
@@ -5431,10 +5434,13 @@
   "tp1": 0.023030000000000002,
   "tp2": 0.022940000000000002,
   "risk_pct": 0.77,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1798404600,
+  "net_r": 1.4
  },
  {
   "id": "HBAR/USD-15m-LONG-v2-1798394400",
@@ -5448,10 +5454,13 @@
   "tp1": 0.048045000000000004,
   "tp2": 0.04825,
   "risk_pct": 0.86,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798404900,
+  "net_r": -1.09
  },
  {
   "id": "ONDO/USD-15m-SHORT-v2-1798396200",
@@ -5489,5 +5498,45 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "BNB/USD-15m-LONG-v2-1798406100",
+  "pair": "BNB/USD",
+  "key": "BNBUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798406100,
+  "entry": 468.28,
+  "stop": 466.92,
+  "tp1": 470.31999999999994,
+  "tp2": 470.9999999999999,
+  "risk_pct": 0.29,
+  "status": "loss",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798406400,
+  "net_r": -1.28
+ },
+ {
+  "id": "XBT/USD-15m-LONG-v2-1798406100",
+  "pair": "XBT/USD",
+  "key": "XXBTZUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798406100,
+  "entry": 49802.8,
+  "stop": 49621.5,
+  "tp1": 50074.75000000001,
+  "tp2": 50165.40000000001,
+  "risk_pct": 0.36,
+  "status": "loss",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798406400,
+  "net_r": -1.22
  }
 ]
