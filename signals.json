@@ -5209,5 +5209,22 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "PUMP/USD-15m-LONG-v2-1798365600",
+  "pair": "PUMP/USD",
+  "key": "PUMPUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798365600,
+  "entry": 0.003129,
+  "stop": 0.003105,
+  "tp1": 0.0031649999999999994,
+  "tp2": 0.0031769999999999993,
+  "risk_pct": 0.77,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
