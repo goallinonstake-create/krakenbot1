@@ -1277,10 +1277,13 @@
   "tp1": 0.058772142857142856,
   "tp2": 0.056620178571428564,
   "risk_pct": 6.39,
-  "status": "open",
+  "status": "expired",
   "rules": 4,
   "tp_r": 2.0,
-  "expire_h": 240
+  "expire_h": 240,
+  "r": 0.29,
+  "closed": 1798358400,
+  "net_r": 0.28
  },
  {
   "id": "GRASS/USD-15m-SHORT-v2-1797498000",
@@ -5102,10 +5105,13 @@
   "tp1": 0.4306499999999999,
   "tp2": 0.4287999999999999,
   "risk_pct": 0.85,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798357200,
+  "net_r": -1.09
  },
  {
   "id": "XBT/USD-15m-LONG-v2-1798346700",
@@ -5126,5 +5132,39 @@
   "r": 1.5,
   "closed": 1798354800,
   "net_r": 1.15
+ },
+ {
+  "id": "ENA/USD-15m-LONG-v2-1798357500",
+  "pair": "ENA/USD",
+  "key": "ENAUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798357500,
+  "entry": 0.1282,
+  "stop": 0.1273,
+  "tp1": 0.12955000000000003,
+  "tp2": 0.13000000000000003,
+  "risk_pct": 0.7,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "HBAR/USD-15m-SHORT-v2-1798358400",
+  "pair": "HBAR/USD",
+  "key": "HBARUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1798358400,
+  "entry": 0.04645,
+  "stop": 0.04663,
+  "tp1": 0.04618,
+  "tp2": 0.04609,
+  "risk_pct": 0.39,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
