@@ -5395,5 +5395,39 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "DOT/USD-15m-SHORT-v2-1798383600",
+  "pair": "DOT/USD",
+  "key": "DOTUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1798383600,
+  "entry": 0.5379,
+  "stop": 0.5426,
+  "tp1": 0.5308500000000002,
+  "tp2": 0.5285000000000002,
+  "risk_pct": 0.87,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "POPCAT/USD-15m-SHORT-v2-1798383600",
+  "pair": "POPCAT/USD",
+  "key": "POPCATUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1798383600,
+  "entry": 0.0233,
+  "stop": 0.02348,
+  "tp1": 0.023030000000000002,
+  "tp2": 0.022940000000000002,
+  "risk_pct": 0.77,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
