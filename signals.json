@@ -5188,10 +5188,13 @@
   "tp1": 0.17880000000000004,
   "tp2": 0.17770000000000005,
   "risk_pct": 1.21,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1798369800,
+  "net_r": 1.43
  },
  {
   "id": "LIGHTER/USD-15m-LONG-v2-1798364700",
@@ -5205,10 +5208,13 @@
   "tp1": 2.6709999999999994,
   "tp2": 2.6819999999999995,
   "risk_pct": 0.83,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798369800,
+  "net_r": -1.1
  },
  {
   "id": "PUMP/USD-15m-LONG-v2-1798365600",
