@@ -5871,10 +5871,13 @@
   "tp1": 0.71525,
   "tp2": 0.7121000000000001,
   "risk_pct": 0.87,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798462200,
+  "net_r": -1.09
  },
  {
   "id": "AAVE/USD-15m-SHORT-v2-1798451100",
@@ -5966,5 +5969,22 @@
   "rules": 5,
   "tp_r": 1.5,
   "expire_h": 240
+ },
+ {
+  "id": "APT/USD-15m-SHORT-v2-1798462800",
+  "pair": "APT/USD",
+  "key": "APTUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1798462800,
+  "entry": 0.3265,
+  "stop": 0.327,
+  "tp1": 0.32575,
+  "tp2": 0.3255,
+  "risk_pct": 0.15,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
