@@ -5854,10 +5854,13 @@
   "tp1": 179.6734,
   "tp2": 180.82319999999999,
   "risk_pct": 1.3,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798484100,
+  "net_r": -1.06
  },
  {
   "id": "TRUMP/USD-15m-SHORT-v2-1798448400",
