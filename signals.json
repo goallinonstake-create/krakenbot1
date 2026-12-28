@@ -5752,5 +5752,22 @@
   "rules": 3,
   "tp_r": 2.0,
   "expire_h": 96
+ },
+ {
+  "id": "JTO/USD-15m-LONG-v2-1798434900",
+  "pair": "JTO/USD",
+  "key": "JTOUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798434900,
+  "entry": 0.16212,
+  "stop": 0.15991,
+  "tp1": 0.16543499999999997,
+  "tp2": 0.16653999999999997,
+  "risk_pct": 1.36,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
