@@ -6029,5 +6029,22 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "ATOM/USD-15m-SHORT-v2-1798479000",
+  "pair": "ATOM/USD",
+  "key": "ATOMUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1798479000,
+  "entry": 0.8975,
+  "stop": 0.9066,
+  "tp1": 0.88385,
+  "tp2": 0.8793,
+  "risk_pct": 1.01,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
