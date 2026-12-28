@@ -5954,10 +5954,13 @@
   "tp1": 0.38338999999999995,
   "tp2": 0.38159999999999994,
   "risk_pct": 0.92,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798498500,
+  "net_r": -1.09
  },
  {
   "id": "TIA/USD-4h-LONG-v5-1798459461",
@@ -6082,9 +6085,32 @@
   "tp1": 68.54,
   "tp2": 68.71000000000001,
   "risk_pct": 0.5,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1798500000,
+  "net_r": 1.34
+ },
+ {
+  "id": "RENDER/USD-15m-SHORT-v2-1798499700",
+  "pair": "RENDER/USD",
+  "key": "RENDERUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1798499700,
+  "entry": 0.982,
+  "stop": 0.984,
+  "tp1": 0.979,
+  "tp2": 0.978,
+  "risk_pct": 0.2,
+  "status": "loss",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798500600,
+  "net_r": -1.4
  }
 ]
