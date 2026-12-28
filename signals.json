@@ -5769,5 +5769,22 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "LDO/USD-15m-LONG-v2-1798437600",
+  "pair": "LDO/USD",
+  "key": "LDOUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798437600,
+  "entry": 0.2161,
+  "stop": 0.2146,
+  "tp1": 0.21834999999999993,
+  "tp2": 0.21909999999999993,
+  "risk_pct": 0.69,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
