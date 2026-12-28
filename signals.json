@@ -5875,5 +5875,39 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "AAVE/USD-15m-SHORT-v2-1798451100",
+  "pair": "AAVE/USD",
+  "key": "AAVEUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1798451100,
+  "entry": 91.6,
+  "stop": 92.23,
+  "tp1": 90.65499999999997,
+  "tp2": 90.33999999999997,
+  "risk_pct": 0.69,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "MON/USD-15m-LONG-v2-1798451100",
+  "pair": "MON/USD",
+  "key": "MONUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798451100,
+  "entry": 0.0087,
+  "stop": 0.00854,
+  "tp1": 0.008939999999999997,
+  "tp2": 0.009019999999999997,
+  "risk_pct": 1.84,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
