@@ -5635,5 +5635,39 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "ONDO/USD-15m-SHORT-v2-1798418700",
+  "pair": "ONDO/USD",
+  "key": "ONDOUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1798418700,
+  "entry": 0.15161,
+  "stop": 0.15433,
+  "tp1": 0.14753,
+  "tp2": 0.14617,
+  "risk_pct": 1.79,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "TRX/USD-15m-LONG-v2-1798419600",
+  "pair": "TRX/USD",
+  "key": "TRXUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798419600,
+  "entry": 0.28613,
+  "stop": 0.285975,
+  "tp1": 0.2863625,
+  "tp2": 0.28644000000000003,
+  "risk_pct": 0.05,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
