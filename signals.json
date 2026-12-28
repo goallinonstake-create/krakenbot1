@@ -5614,10 +5614,13 @@
   "tp1": 0.023265000000000004,
   "tp2": 0.023110000000000006,
   "risk_pct": 1.31,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1798425900,
+  "net_r": 1.44
  },
  {
   "id": "HYPE/USD-15m-LONG-v2-1798415100",
@@ -5688,10 +5691,13 @@
   "tp1": 185.82999999999998,
   "tp2": 186.17999999999998,
   "risk_pct": 0.38,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798425600,
+  "net_r": -1.21
  },
  {
   "id": "UNI/USD-15m-LONG-v2-1798424100",
@@ -5705,9 +5711,46 @@
   "tp1": 4.562399999999999,
   "tp2": 4.571199999999999,
   "risk_pct": 0.39,
+  "status": "loss",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798425300,
+  "net_r": -1.21
+ },
+ {
+  "id": "ASTER/USD-15m-SHORT-v2-1798426800",
+  "pair": "ASTER/USD",
+  "key": "ASTERUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1798426800,
+  "entry": 0.39502,
+  "stop": 0.39761,
+  "tp1": 0.3911349999999999,
+  "tp2": 0.3898399999999999,
+  "risk_pct": 0.66,
   "status": "open",
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "XBT/USD-1h-LONG-v3-1798426927",
+  "pair": "XBT/USD",
+  "key": "XXBTZUSD",
+  "tf": "1h",
+  "side": "LONG",
+  "time": 1798426927,
+  "entry": 48550.0,
+  "stop": 47882.59642857143,
+  "tp1": 49884.80714285714,
+  "tp2": 50218.50892857143,
+  "risk_pct": 1.37,
+  "status": "open",
+  "rules": 3,
+  "tp_r": 2.0,
+  "expire_h": 96
  }
 ]
