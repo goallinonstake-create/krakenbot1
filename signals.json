@@ -6569,5 +6569,22 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "ADA/USD-15m-SHORT-v2-1798569000",
+  "pair": "ADA/USD",
+  "key": "ADAUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1798569000,
+  "entry": 0.121688,
+  "stop": 0.12352,
+  "tp1": 0.11894,
+  "tp2": 0.118024,
+  "risk_pct": 1.51,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
