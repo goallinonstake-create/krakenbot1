@@ -6623,5 +6623,22 @@
   "rules": 5,
   "tp_r": 1.5,
   "expire_h": 240
+ },
+ {
+  "id": "UNI/USD-15m-LONG-v2-1798580700",
+  "pair": "UNI/USD",
+  "key": "UNIUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798580700,
+  "entry": 4.5298,
+  "stop": 4.4849,
+  "tp1": 4.59715,
+  "tp2": 4.6196,
+  "risk_pct": 0.99,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
