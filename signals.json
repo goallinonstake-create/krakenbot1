@@ -6428,10 +6428,13 @@
   "tp1": 0.054325,
   "tp2": 0.054049999999999994,
   "risk_pct": 1.0,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1798564200,
+  "net_r": 1.42
  },
  {
   "id": "MON/USD-15m-LONG-v2-1798552800",
@@ -6505,10 +6508,13 @@
   "tp1": 5.521000000000001,
   "tp2": 5.5040000000000004,
   "risk_pct": 0.61,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1798567200,
+  "net_r": 1.37
  },
  {
   "id": "HYPE/USD-15m-LONG-v2-1798559100",
@@ -6522,10 +6528,13 @@
   "tp1": 69.09,
   "tp2": 69.45,
   "risk_pct": 1.06,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798566000,
+  "net_r": -1.08
  },
  {
   "id": "TRUMP/USD-15m-LONG-v2-1798562700",
@@ -6539,6 +6548,23 @@
   "tp1": 0.7746500000000002,
   "tp2": 0.7783000000000002,
   "risk_pct": 0.96,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "BCH/USD-15m-SHORT-v2-1798566300",
+  "pair": "BCH/USD",
+  "key": "BCHUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1798566300,
+  "entry": 179.81,
+  "stop": 181.23,
+  "tp1": 177.68,
+  "tp2": 176.97000000000003,
+  "risk_pct": 0.79,
   "status": "open",
   "rules": 2,
   "tp_r": 1.5,
