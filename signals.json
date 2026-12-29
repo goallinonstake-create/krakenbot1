@@ -6112,5 +6112,39 @@
   "r": -1.0,
   "closed": 1798500600,
   "net_r": -1.4
+ },
+ {
+  "id": "ASTER/USD-15m-SHORT-v2-1798502400",
+  "pair": "ASTER/USD",
+  "key": "ASTERUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1798502400,
+  "entry": 0.39265,
+  "stop": 0.39418,
+  "tp1": 0.390355,
+  "tp2": 0.38959000000000005,
+  "risk_pct": 0.39,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "PNUT/USD-15m-LONG-v2-1798504200",
+  "pair": "PNUT/USD",
+  "key": "PNUTUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798504200,
+  "entry": 0.01732,
+  "stop": 0.017,
+  "tp1": 0.017799999999999996,
+  "tp2": 0.017959999999999993,
+  "risk_pct": 1.85,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
