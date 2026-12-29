@@ -6031,10 +6031,13 @@
   "tp1": 49182.2,
   "tp2": 49404.9,
   "risk_pct": 0.92,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1798506600,
+  "net_r": 1.41
  },
  {
   "id": "ATOM/USD-15m-SHORT-v2-1798479000",
@@ -6048,10 +6051,13 @@
   "tp1": 0.88385,
   "tp2": 0.8793,
   "risk_pct": 1.01,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798507500,
+  "net_r": -1.08
  },
  {
   "id": "TAO/USD-15m-LONG-v2-1798488000",
@@ -6142,6 +6148,26 @@
   "tp1": 0.017799999999999996,
   "tp2": 0.017959999999999993,
   "risk_pct": 1.85,
+  "status": "win",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1798505100,
+  "net_r": 1.46
+ },
+ {
+  "id": "MON/USD-15m-LONG-v2-1798512300",
+  "pair": "MON/USD",
+  "key": "MONUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798512300,
+  "entry": 0.00926,
+  "stop": 0.00908,
+  "tp1": 0.009529999999999999,
+  "tp2": 0.009619999999999998,
+  "risk_pct": 1.94,
   "status": "open",
   "rules": 2,
   "tp_r": 1.5,
