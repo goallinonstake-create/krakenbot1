@@ -6172,5 +6172,39 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "VIRTUAL/USD-15m-LONG-v2-1798518600",
+  "pair": "VIRTUAL/USD",
+  "key": "VIRTUALUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798518600,
+  "entry": 0.3118,
+  "stop": 0.3087,
+  "tp1": 0.3164500000000001,
+  "tp2": 0.3180000000000001,
+  "risk_pct": 0.99,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "ONDO/USD-15m-SHORT-v2-1798520400",
+  "pair": "ONDO/USD",
+  "key": "ONDOUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1798520400,
+  "entry": 0.15027,
+  "stop": 0.15127,
+  "tp1": 0.14876999999999999,
+  "tp2": 0.14826999999999999,
+  "risk_pct": 0.67,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
