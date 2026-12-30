@@ -6923,5 +6923,22 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "LDO/USD-4h-SHORT-v5-1798646617",
+  "pair": "LDO/USD",
+  "key": "LDOUSD",
+  "tf": "4h",
+  "side": "SHORT",
+  "time": 1798646617,
+  "entry": 0.222,
+  "stop": 0.22870857142857143,
+  "tp1": 0.21193714285714288,
+  "tp2": 0.20858285714285715,
+  "risk_pct": 3.02,
+  "status": "open",
+  "rules": 5,
+  "tp_r": 1.5,
+  "expire_h": 240
  }
 ]
