@@ -7022,10 +7022,13 @@
   "tp1": 1580.21,
   "tp2": 1586.8100000000002,
   "risk_pct": 0.85,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1798668600,
+  "net_r": 1.41
  },
  {
   "id": "NEAR/USD-15m-LONG-v2-1798659000",
@@ -7039,10 +7042,13 @@
   "tp1": 2.5665000000000004,
   "tp2": 2.6007000000000002,
   "risk_pct": 2.78,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1798668600,
+  "net_r": 1.47
  },
  {
   "id": "NEAR/USD-4h-SHORT-v4-1798661041",
@@ -7097,5 +7103,42 @@
   "r": -1.0,
   "closed": 1798666200,
   "net_r": -1.16
+ },
+ {
+  "id": "SHIB/USD-15m-SHORT-v2-1798669800",
+  "pair": "SHIB/USD",
+  "key": "SHIBUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1798669800,
+  "entry": 3.022e-06,
+  "stop": 3.043e-06,
+  "tp1": 2.9905000000000004e-06,
+  "tp2": 2.9800000000000003e-06,
+  "risk_pct": 0.69,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "POPCAT/USD-15m-LONG-v2-1798670700",
+  "pair": "POPCAT/USD",
+  "key": "POPCATUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798670700,
+  "entry": 0.02531,
+  "stop": 0.02512,
+  "tp1": 0.025595,
+  "tp2": 0.025689999999999998,
+  "risk_pct": 0.75,
+  "status": "loss",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798670700,
+  "net_r": -1.11
  }
 ]
