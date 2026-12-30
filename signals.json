@@ -6291,10 +6291,13 @@
   "tp1": 0.15024382142857146,
   "tp2": 0.1440584285714286,
   "risk_pct": 7.33,
-  "status": "open",
+  "status": "loss",
   "rules": 5,
   "tp_r": 1.5,
-  "expire_h": 240
+  "expire_h": 240,
+  "r": -1.0,
+  "closed": 1798634700,
+  "net_r": -1.01
  },
  {
   "id": "BNB/USD-15m-LONG-v2-1798532100",
@@ -6802,10 +6805,13 @@
   "tp1": 0.024009999999999997,
   "tp2": 0.024059999999999998,
   "risk_pct": 0.42,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1798634700,
+  "net_r": 1.31
  },
  {
   "id": "FLOKI/USD-15m-SHORT-v2-1798631100",
@@ -6836,6 +6842,23 @@
   "tp1": 64.50500000000001,
   "tp2": 64.30000000000001,
   "risk_pct": 0.63,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "UNI/USD-15m-LONG-v2-1798635600",
+  "pair": "UNI/USD",
+  "key": "UNIUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798635600,
+  "entry": 4.6588,
+  "stop": 4.6102,
+  "tp1": 4.731700000000001,
+  "tp2": 4.756000000000001,
+  "risk_pct": 1.04,
   "status": "open",
   "rules": 2,
   "tp_r": 1.5,
