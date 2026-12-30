@@ -6759,10 +6759,13 @@
   "tp1": 0.00928,
   "tp2": 0.009349999999999999,
   "risk_pct": 1.54,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1798628100,
+  "net_r": 1.45
  },
  {
   "id": "SHIB/USD-15m-SHORT-v2-1798622100",
