@@ -6948,10 +6948,13 @@
   "tp1": 0.21193714285714288,
   "tp2": 0.20858285714285715,
   "risk_pct": 3.02,
-  "status": "open",
+  "status": "loss",
   "rules": 5,
   "tp_r": 1.5,
-  "expire_h": 240
+  "expire_h": 240,
+  "r": -1.0,
+  "closed": 1798677000,
+  "net_r": -1.03
  },
  {
   "id": "ATOM/USD-15m-SHORT-v2-1798652700",
@@ -6965,10 +6968,13 @@
   "tp1": 0.8833500000000001,
   "tp2": 0.8742000000000001,
   "risk_pct": 2.01,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798678800,
+  "net_r": -1.04
  },
  {
   "id": "PUMP/USD-15m-LONG-v2-1798653600",
@@ -7156,9 +7162,29 @@
   "tp1": 0.20181499999999997,
   "tp2": 0.20436999999999994,
   "risk_pct": 2.63,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1798678500,
+  "net_r": 1.47
+ },
+ {
+  "id": "ARB/USD-1h-SHORT-v3-1798678914",
+  "pair": "ARB/USD",
+  "key": "ARBUSD",
+  "tf": "1h",
+  "side": "SHORT",
+  "time": 1798678914,
+  "entry": 0.1017,
+  "stop": 0.10398214285714286,
+  "tp1": 0.09713571428571428,
+  "tp2": 0.09599464285714286,
+  "risk_pct": 2.24,
+  "status": "open",
+  "rules": 3,
+  "tp_r": 2.0,
+  "expire_h": 96
  }
 ]
