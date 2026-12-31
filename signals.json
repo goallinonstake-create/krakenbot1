@@ -7260,5 +7260,22 @@
   "rules": 3,
   "tp_r": 2.0,
   "expire_h": 168
+ },
+ {
+  "id": "ATOM/USD-4h-SHORT-v4-1798718937",
+  "pair": "ATOM/USD",
+  "key": "ATOMUSD",
+  "tf": "4h",
+  "side": "SHORT",
+  "time": 1798718937,
+  "entry": 0.9899,
+  "stop": 1.0252035714285714,
+  "tp1": 0.9192928571428571,
+  "tp2": 0.9016410714285714,
+  "risk_pct": 3.57,
+  "status": "open",
+  "rules": 4,
+  "tp_r": 2.0,
+  "expire_h": 240
  }
 ]
