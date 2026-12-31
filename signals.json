@@ -7068,10 +7068,13 @@
   "tp1": 2.277514285714286,
   "tp2": 2.2134428571428573,
   "risk_pct": 5.06,
-  "status": "open",
+  "status": "loss",
   "rules": 4,
   "tp_r": 2.0,
-  "expire_h": 240
+  "expire_h": 240,
+  "r": -1.0,
+  "closed": 1798686900,
+  "net_r": -1.02
  },
  {
   "id": "NEAR/USD-4h-SHORT-v3-1798661041",
@@ -7085,10 +7088,13 @@
   "tp1": 2.277514285714286,
   "tp2": 2.2134428571428573,
   "risk_pct": 5.06,
-  "status": "open",
+  "status": "loss",
   "rules": 3,
   "tp_r": 2.0,
-  "expire_h": 168
+  "expire_h": 168,
+  "r": -1.0,
+  "closed": 1798686900,
+  "net_r": -1.02
  },
  {
   "id": "HYPE/USD-15m-SHORT-v2-1798663500",
@@ -7220,5 +7226,22 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "KAITO/USD-4h-SHORT-v5-1798689831",
+  "pair": "KAITO/USD",
+  "key": "KAITOUSD",
+  "tf": "4h",
+  "side": "SHORT",
+  "time": 1798689831,
+  "entry": 0.1115,
+  "stop": 0.11362285714285715,
+  "tp1": 0.10831571428571428,
+  "tp2": 0.1072542857142857,
+  "risk_pct": 1.9,
+  "status": "open",
+  "rules": 5,
+  "tp_r": 1.5,
+  "expire_h": 240
  }
 ]
