@@ -7203,5 +7203,22 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "ETHFI/USD-15m-SHORT-v2-1798684200",
+  "pair": "ETHFI/USD",
+  "key": "ETHFIUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1798684200,
+  "entry": 0.3403,
+  "stop": 0.3473,
+  "tp1": 0.3298,
+  "tp2": 0.3263,
+  "risk_pct": 2.06,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
