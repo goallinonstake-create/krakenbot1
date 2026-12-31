@@ -7366,5 +7366,22 @@
   "r": -1.0,
   "closed": 1798734300,
   "net_r": -1.73
+ },
+ {
+  "id": "ZEC/USD-15m-LONG-v2-1798745400",
+  "pair": "ZEC/USD",
+  "key": "XZECZUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798745400,
+  "entry": 1031.2,
+  "stop": 1006.0,
+  "tp1": 1069.0,
+  "tp2": 1081.6000000000001,
+  "risk_pct": 2.44,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
