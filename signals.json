@@ -7188,10 +7188,13 @@
   "tp1": 0.09713571428571428,
   "tp2": 0.09599464285714286,
   "risk_pct": 2.24,
-  "status": "open",
+  "status": "win",
   "rules": 3,
   "tp_r": 2.0,
-  "expire_h": 96
+  "expire_h": 96,
+  "r": 2.0,
+  "closed": 1798728300,
+  "net_r": 1.96
  },
  {
   "id": "TAO/USD-15m-SHORT-v2-1798681500",
@@ -7222,10 +7225,13 @@
   "tp1": 0.3298,
   "tp2": 0.3263,
   "risk_pct": 2.06,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1798728600,
+  "net_r": 1.46
  },
  {
   "id": "KAITO/USD-4h-SHORT-v5-1798689831",
@@ -7239,10 +7245,13 @@
   "tp1": 0.10831571428571428,
   "tp2": 0.1072542857142857,
   "risk_pct": 1.9,
-  "status": "open",
+  "status": "win",
   "rules": 5,
   "tp_r": 1.5,
-  "expire_h": 240
+  "expire_h": 240,
+  "r": 1.5,
+  "closed": 1798728300,
+  "net_r": 1.46
  },
  {
   "id": "ATOM/USD-4h-SHORT-v3-1798704299",
@@ -7297,5 +7306,42 @@
   "r": -1.0,
   "closed": 1798727700,
   "net_r": -1.2
+ },
+ {
+  "id": "ETH/USD-15m-LONG-v2-1798731000",
+  "pair": "ETH/USD",
+  "key": "XETHZUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798731000,
+  "entry": 1629.97,
+  "stop": 1621.63,
+  "tp1": 1642.48,
+  "tp2": 1646.6499999999999,
+  "risk_pct": 0.51,
+  "status": "loss",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798731300,
+  "net_r": -1.16
+ },
+ {
+  "id": "PENGU/USD-15m-LONG-v2-1798731000",
+  "pair": "PENGU/USD",
+  "key": "PENGUUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798731000,
+  "entry": 0.003599,
+  "stop": 0.003551,
+  "tp1": 0.0036710000000000007,
+  "tp2": 0.003695000000000001,
+  "risk_pct": 1.33,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
