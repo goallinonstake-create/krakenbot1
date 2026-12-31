@@ -7277,5 +7277,25 @@
   "rules": 4,
   "tp_r": 2.0,
   "expire_h": 240
+ },
+ {
+  "id": "NEAR/USD-15m-LONG-v2-1798727400",
+  "pair": "NEAR/USD",
+  "key": "NEARUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798727400,
+  "entry": 2.6438,
+  "stop": 2.6329,
+  "tp1": 2.6601500000000007,
+  "tp2": 2.665600000000001,
+  "risk_pct": 0.41,
+  "status": "loss",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798727700,
+  "net_r": -1.2
  }
 ]
