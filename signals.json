@@ -7186,5 +7186,22 @@
   "rules": 3,
   "tp_r": 2.0,
   "expire_h": 96
+ },
+ {
+  "id": "TAO/USD-15m-SHORT-v2-1798681500",
+  "pair": "TAO/USD",
+  "key": "TAOUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1798681500,
+  "entry": 156.2693,
+  "stop": 165.0,
+  "tp1": 143.17324999999997,
+  "tp2": 138.80789999999996,
+  "risk_pct": 5.59,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
