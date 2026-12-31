@@ -7383,5 +7383,39 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "BCH/USD-15m-LONG-v2-1798747200",
+  "pair": "BCH/USD",
+  "key": "BCHUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798747200,
+  "entry": 183.51,
+  "stop": 181.57,
+  "tp1": 186.42,
+  "tp2": 187.39,
+  "risk_pct": 1.06,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "XLM/USD-15m-SHORT-v2-1798748100",
+  "pair": "XLM/USD",
+  "key": "XXLMZUSD",
+  "tf": "15m",
+  "side": "SHORT",
+  "time": 1798748100,
+  "entry": 0.106501,
+  "stop": 0.107215,
+  "tp1": 0.10543,
+  "tp2": 0.10507299999999999,
+  "risk_pct": 0.67,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
