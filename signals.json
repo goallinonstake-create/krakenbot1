@@ -7597,5 +7597,42 @@
   "r": -1.0,
   "closed": 1798813800,
   "net_r": -1.07
+ },
+ {
+  "id": "ALGO/USD-15m-LONG-v2-1798816500",
+  "pair": "ALGO/USD",
+  "key": "ALGOUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798816500,
+  "entry": 0.1105,
+  "stop": 0.11002,
+  "tp1": 0.11121999999999999,
+  "tp2": 0.11145999999999999,
+  "risk_pct": 0.43,
+  "status": "win",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1798816500,
+  "net_r": 1.31
+ },
+ {
+  "id": "AAVE/USD-15m-LONG-v2-1798817400",
+  "pair": "AAVE/USD",
+  "key": "AAVEUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798817400,
+  "entry": 96.01,
+  "stop": 94.61,
+  "tp1": 98.11000000000001,
+  "tp2": 98.81000000000002,
+  "risk_pct": 1.46,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
