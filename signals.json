@@ -4417,10 +4417,13 @@
   "tp1": 0.05780314464285714,
   "tp2": 0.06037629285714286,
   "risk_pct": 10.28,
-  "status": "open",
+  "status": "loss",
   "rules": 5,
   "tp_r": 1.5,
-  "expire_h": 240
+  "expire_h": 240,
+  "r": -1.0,
+  "closed": 1798837200,
+  "net_r": -1.01
  },
  {
   "id": "STX/USD-15m-SHORT-v2-1798159500",
@@ -7208,10 +7211,13 @@
   "tp1": 143.17324999999997,
   "tp2": 138.80789999999996,
   "risk_pct": 5.59,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1798838100,
+  "net_r": 1.49
  },
  {
   "id": "ETHFI/USD-15m-SHORT-v2-1798684200",
@@ -7265,10 +7271,13 @@
   "tp1": 0.9299214285714286,
   "tp2": 0.9138017857142856,
   "risk_pct": 3.24,
-  "status": "open",
+  "status": "win",
   "rules": 3,
   "tp_r": 2.0,
-  "expire_h": 168
+  "expire_h": 168,
+  "r": 2.0,
+  "closed": 1798838100,
+  "net_r": 1.98
  },
  {
   "id": "ATOM/USD-4h-SHORT-v4-1798718937",
@@ -7399,10 +7408,13 @@
   "tp1": 186.42,
   "tp2": 187.39,
   "risk_pct": 1.06,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798838100,
+  "net_r": -1.08
  },
  {
   "id": "XLM/USD-15m-SHORT-v2-1798748100",
@@ -7650,9 +7662,12 @@
   "tp1": 62.26499999999999,
   "tp2": 62.71999999999999,
   "risk_pct": 1.49,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798837500,
+  "net_r": -1.05
  }
 ]
