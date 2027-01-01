@@ -7557,5 +7557,22 @@
   "rules": 2,
   "tp_r": 1.5,
   "expire_h": 48.0
+ },
+ {
+  "id": "BCH/USD-15m-LONG-v2-1798798500",
+  "pair": "BCH/USD",
+  "key": "BCHUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798798500,
+  "entry": 184.71,
+  "stop": 183.86,
+  "tp1": 185.985,
+  "tp2": 186.41,
+  "risk_pct": 0.46,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
