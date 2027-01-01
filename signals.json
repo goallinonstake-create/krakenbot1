@@ -7291,10 +7291,13 @@
   "tp1": 0.9192928571428571,
   "tp2": 0.9016410714285714,
   "risk_pct": 3.57,
-  "status": "open",
+  "status": "win",
   "rules": 4,
   "tp_r": 2.0,
-  "expire_h": 240
+  "expire_h": 240,
+  "r": 2.0,
+  "closed": 1798840800,
+  "net_r": 1.98
  },
  {
   "id": "NEAR/USD-15m-LONG-v2-1798727400",
@@ -7565,10 +7568,13 @@
   "tp1": 0.05376,
   "tp2": 0.05330000000000001,
   "risk_pct": 1.67,
-  "status": "open",
+  "status": "win",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": 1.5,
+  "closed": 1798839600,
+  "net_r": 1.45
  },
  {
   "id": "BCH/USD-15m-LONG-v2-1798798500",
