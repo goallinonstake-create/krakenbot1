@@ -7708,10 +7708,13 @@
   "tp1": 1009.9099999999999,
   "tp2": 1025.7499999999998,
   "risk_pct": 3.35,
-  "status": "open",
+  "status": "loss",
   "rules": 4,
   "tp_r": 2.0,
-  "expire_h": 96
+  "expire_h": 96,
+  "r": -1.0,
+  "closed": 1798866900,
+  "net_r": -1.02
  },
  {
   "id": "ZEC/USD-1h-LONG-v3-1798858989",
@@ -7725,10 +7728,13 @@
   "tp1": 1009.9099999999999,
   "tp2": 1025.7499999999998,
   "risk_pct": 3.35,
-  "status": "open",
+  "status": "loss",
   "rules": 3,
   "tp_r": 2.0,
-  "expire_h": 96
+  "expire_h": 96,
+  "r": -1.0,
+  "closed": 1798866900,
+  "net_r": -1.02
  },
  {
   "id": "ETHFI/USD-4h-LONG-v5-1798862615",
