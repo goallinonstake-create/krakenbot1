@@ -7849,5 +7849,22 @@
   "r": -1.0,
   "closed": 1798898700,
   "net_r": -1.06
+ },
+ {
+  "id": "GRASS/USD-15m-LONG-v2-1798905600",
+  "pair": "GRASS/USD",
+  "key": "GRASSUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798905600,
+  "entry": 0.3615,
+  "stop": 0.3529,
+  "tp1": 0.37439999999999996,
+  "tp2": 0.3787,
+  "risk_pct": 2.38,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
