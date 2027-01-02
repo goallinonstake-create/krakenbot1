@@ -7675,5 +7675,22 @@
   "r": -1.0,
   "closed": 1798837500,
   "net_r": -1.05
+ },
+ {
+  "id": "NEAR/USD-15m-LONG-v2-1798851600",
+  "pair": "NEAR/USD",
+  "key": "NEARUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798851600,
+  "entry": 2.5699,
+  "stop": 2.5266,
+  "tp1": 2.63485,
+  "tp2": 2.6565,
+  "risk_pct": 1.68,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
