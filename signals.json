@@ -7688,9 +7688,46 @@
   "tp1": 2.63485,
   "tp2": 2.6565,
   "risk_pct": 1.68,
-  "status": "open",
+  "status": "loss",
   "rules": 2,
   "tp_r": 1.5,
-  "expire_h": 48.0
+  "expire_h": 48.0,
+  "r": -1.0,
+  "closed": 1798858200,
+  "net_r": -1.05
+ },
+ {
+  "id": "ZEC/USD-1h-LONG-v4-1798858989",
+  "pair": "ZEC/USD",
+  "key": "XZECZUSD",
+  "tf": "1h",
+  "side": "LONG",
+  "time": 1798858989,
+  "entry": 946.55,
+  "stop": 914.87,
+  "tp1": 1009.9099999999999,
+  "tp2": 1025.7499999999998,
+  "risk_pct": 3.35,
+  "status": "open",
+  "rules": 4,
+  "tp_r": 2.0,
+  "expire_h": 96
+ },
+ {
+  "id": "ZEC/USD-1h-LONG-v3-1798858989",
+  "pair": "ZEC/USD",
+  "key": "XZECZUSD",
+  "tf": "1h",
+  "side": "LONG",
+  "time": 1798858989,
+  "entry": 946.55,
+  "stop": 914.87,
+  "tp1": 1009.9099999999999,
+  "tp2": 1025.7499999999998,
+  "risk_pct": 3.35,
+  "status": "open",
+  "rules": 3,
+  "tp_r": 2.0,
+  "expire_h": 96
  }
 ]
