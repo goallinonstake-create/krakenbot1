@@ -7729,5 +7729,22 @@
   "rules": 3,
   "tp_r": 2.0,
   "expire_h": 96
+ },
+ {
+  "id": "ETHFI/USD-4h-LONG-v5-1798862615",
+  "pair": "ETHFI/USD",
+  "key": "ETHFIUSD",
+  "tf": "4h",
+  "side": "LONG",
+  "time": 1798862615,
+  "entry": 0.2969,
+  "stop": 0.2858414285714286,
+  "tp1": 0.3134878571428571,
+  "tp2": 0.31901714285714283,
+  "risk_pct": 3.72,
+  "status": "open",
+  "rules": 5,
+  "tp_r": 1.5,
+  "expire_h": 240
  }
 ]
