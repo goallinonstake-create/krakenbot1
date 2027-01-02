@@ -7812,5 +7812,39 @@
   "r": 1.5,
   "closed": 1798881300,
   "net_r": 1.45
+ },
+ {
+  "id": "PNUT/USD-15m-LONG-v2-1798887600",
+  "pair": "PNUT/USD",
+  "key": "PNUTUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798887600,
+  "entry": 0.01873,
+  "stop": 0.01816,
+  "tp1": 0.019585,
+  "tp2": 0.019870000000000002,
+  "risk_pct": 3.04,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
+ },
+ {
+  "id": "NEAR/USD-15m-LONG-v2-1798888500",
+  "pair": "NEAR/USD",
+  "key": "NEARUSD",
+  "tf": "15m",
+  "side": "LONG",
+  "time": 1798888500,
+  "entry": 2.4421,
+  "stop": 2.4107,
+  "tp1": 2.4892000000000003,
+  "tp2": 2.5049,
+  "risk_pct": 1.29,
+  "status": "open",
+  "rules": 2,
+  "tp_r": 1.5,
+  "expire_h": 48.0
  }
 ]
